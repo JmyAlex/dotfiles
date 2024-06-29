@@ -93,6 +93,7 @@
     svnl = svn log --oneline --show-commit
 
     fp = format-patch
+    ; git format-patch -k -1 8c0923328
     dt = difftool
     g = grep
     gn = grep -n

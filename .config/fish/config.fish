@@ -47,7 +47,7 @@ function ..... ; cd ../../../.. ; end
 
 #exa
 alias ls="exa --group-directories-first --icons"
-alias lth="ls -lrs modified"
+alias lth="ls -ls modified"
 alias l="ls -F --icons"
 alias lg="exa --long --git"
 
@@ -63,6 +63,7 @@ alias vim="nvim"
 #alias cat=bat
 alias df=duf
 alias ps=procs
+alias tm_session="tmux new-session -d -s $(pwd | xargs basename)"
 
 function generate_tags --description "Generate ctags and cscope for C"
     find -name '*.[hc]' -exec ctags '{}' + ; find -name '*.[hc]' -exec cscope -b '{}' +
@@ -132,3 +133,4 @@ set -g fish_pager_color_description $gray
 
 
 starship init fish | source
+zoxide init fish | source
