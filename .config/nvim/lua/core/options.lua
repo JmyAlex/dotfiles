@@ -24,7 +24,6 @@ opt.tabstop = 4
 opt.softtabstop = 4
 
 opt.encoding = 'utf-8'
-opt.termencoding = 'utf-8'
 
 opt.fillchars = { eob = " " }
 opt.listchars = { tab = '⟶ ', eol='¬', extends='❯', precedes='❮', trail='␣' }
@@ -66,3 +65,9 @@ opt.undoreload = 10000
 opt.updatetime = 250
 opt.timeout = true
 opt.timeoutlen = 300
+
+-- Preview substitutions live, as you type!
+vim.opt.inccommand = 'split'
+
+-- Minimal number of screen lines to keep above and below the cursor.
+vim.opt.scrolloff = 10

@@ -5,7 +5,7 @@ local options = {
     "javascript", "typescript", "cpp", "regex", "markdown",
     "html", "css", "lua", "c", "rust", "go", "java", "query",
     "python", "json", "fish", "bash", "awk", "vim", "vimdoc",
-    "markdown_inline", "cmake", "dockerfile",
+    "markdown_inline", "cmake", "dockerfile", "diff",
   },
   highlight = {
     enable = true,

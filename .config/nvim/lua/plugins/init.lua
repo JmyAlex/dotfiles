@@ -10,7 +10,7 @@ local plugins = {
 
       -- Useful status updates for LSP
       -- NOTE: `opts = {}` is the same as calling `require('fidget').setup({})`
-      -- { 'j-hui/fidget.nvim', opts = {}, tag = "legacy" },
+      { 'j-hui/fidget.nvim', opts = {} },
 
       -- Additional lua configuration, makes nvim stuff amazing!
       'folke/neodev.nvim',
@@ -214,8 +214,6 @@ local plugins = {
           return vim.fn.executable 'make' == 1
         end,
       },
-      "nvim-telescope/telescope-file-browser.nvim",
-      "nvim-telescope/telescope-project.nvim",
     },
     keys = {
       { "<leader>?", "<cmd>Telescope oldfiles<cr>", mode = "n", desc = "[?] Find recently opened files" },
@@ -242,45 +240,6 @@ local plugins = {
     config = true,
     keys = {
       { "<leader>T", "<cmd>ToggleTerm direction=float<cr>", mode = "n", desc = "[T]oggle terminal" },
-    }
-  },
-
-  {
-    "folke/noice.nvim",
-    event = "VeryLazy",
-    opts = {
-      -- add any options here
-      lsp = {
-        override = {
-          ["vim.lsp.util.convert_input_to_markdown_lines"] = true,
-          ["vim.lsp.util.stylize_markdown"] = true,
-          ["cmp.entry.get_documentation"] = true,
-        },
-      },
-      routes = {
-        {
-          filter = {
-            event = "msg_show",
-            any = {
-              { find = "%d+L, %d+B" },
-              { find = "; after #%d+" },
-              { find = "; before #%d+" },
-            },
-          },
-          view = "mini",
-        },
-      },
-      presets = {
-        bottom_search = false, -- use a classic bottom cmdline for search
-        command_palette = true, -- position the cmdline and popupmenu together
-        long_message_to_split = false, -- long messages will be sent to a split
-        inc_rename = false, -- enables an input dialog for inc-rename.nvim
-        lsp_doc_border = false, -- add a border to hover docs and signature help
-      },
-    },
-    dependencies = {
-      "MunifTanjim/nui.nvim",
-      "rcarriga/nvim-notify",
     }
   },
 
@@ -327,7 +286,8 @@ local plugins = {
         highlight_git = false,
         highlight_opened_files = "none",
         root_folder_label = false,
-      }
+      },
+      view = { adaptive_size = true },
     },
     keys = {
       { "<c-n>", "<cmd>NvimTreeToggle<cr>", desc = "Nvim Tree" },
