@@ -45,11 +45,11 @@ function ... ; cd ../.. ; end
 function .... ; cd ../../.. ; end
 function ..... ; cd ../../../.. ; end
 
-#exa
-alias ls="exa --group-directories-first --icons"
+#eza
+alias ls="eza --group-directories-first --icons"
 alias lth="ls -ls modified"
 alias l="ls -F --icons"
-alias lg="exa --long --git"
+alias lg="eza --long --git"
 
 #default ls
 #alias l="ls -CF"
@@ -134,3 +134,4 @@ set -g fish_pager_color_description $gray
 
 starship init fish | source
 zoxide init fish | source
+fzf --fish | source
