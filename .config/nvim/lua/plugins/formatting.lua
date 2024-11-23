@@ -12,7 +12,7 @@ return {
 
     keys = {
       {
-        "<leader>mp", function()
+        "<leader>cf", function()
           require("conform").format({
             lsp_fallback = true,
             async = false,

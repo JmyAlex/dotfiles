@@ -281,8 +281,8 @@ return {
     'dvoytik/hi-my-words.nvim',
     opts = {},
     keys = {
-      { "<leader>1", "<cmd>HiMyWordsToggle<cr>", desc = "HiMyWordsToggle" },
-      { "<leader>2", "<cmd>HiMyWordsClear<cr>", desc = "HiMyWordsClear" },
+      { "<leader>u1", "<cmd>HiMyWordsToggle<cr>", desc = "HiMyWords Toggle" },
+      { "<leader>u2", "<cmd>HiMyWordsClear<cr>", desc = "HiMyWords Clear" },
     },
   },
 }

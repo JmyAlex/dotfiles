@@ -2,35 +2,49 @@
 -- See `:help vim.keymap.set()`
 vim.keymap.set({ 'n', 'v' }, '<Space>', '<Nop>', { silent = true })
 
--- Remap for dealing with word wrap
-vim.keymap.set('n', 'k', "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true })
-vim.keymap.set('n', 'j', "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true })
+-- better up/down
+vim.keymap.set({ "n", "x" }, "j", "v:count == 0 ? 'gj' : 'j'", { desc = "Down", expr = true, silent = true })
+vim.keymap.set({ "n", "x" }, "<Down>", "v:count == 0 ? 'gj' : 'j'", { desc = "Down", expr = true, silent = true })
+vim.keymap.set({ "n", "x" }, "k", "v:count == 0 ? 'gk' : 'k'", { desc = "Up", expr = true, silent = true })
+vim.keymap.set({ "n", "x" }, "<Up>", "v:count == 0 ? 'gk' : 'k'", { desc = "Up", expr = true, silent = true })
 
 -- Diagnostic keymaps
 vim.keymap.set('n', '[d', vim.diagnostic.goto_prev, { desc = 'Go to previous diagnostic message' })
 vim.keymap.set('n', ']d', vim.diagnostic.goto_next, { desc = 'Go to next diagnostic message' })
-vim.keymap.set('n', '<leader>e', vim.diagnostic.open_float, { desc = 'Open floating diagnostic message' })
+vim.keymap.set('n', '<leader>cd', vim.diagnostic.open_float, { desc = 'Open floating diagnostic message' })
 vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostics list' })
 
-vim.keymap.set('n', '<esc>', '<cmd> noh <cr>', { desc = 'No highlight' })
+-- Clear search with <esc>
+vim.keymap.set({ "i", "n" }, "<esc>", "<cmd>noh<cr><esc>", { desc = "Escape and Clear hlsearch" })
 
 -- go to  beginning and end
 vim.keymap.set({ 'n', 'v', 'o' }, 'H', '^', { silent = true, noremap = true })
 vim.keymap.set({ 'n', 'v', 'o' }, 'L', 'g_', { silent = true, noremap = true })
+
 -- splits
-vim.keymap.set('n', '<leader>v', '<C-w>v<C-w>l', { silent = true, desc = 'Horizontal split', noremap = true })
-vim.keymap.set('n', '<leader>h', '<C-w>s<C-w>j', { silent = true, desc = 'Vertiacl split', noremap = true })
--- switch between windows
-vim.keymap.set({ 'n', 'v', 'o' }, '<c-h>', '<c-w>h', { silent = true, noremap = true })
-vim.keymap.set({ 'n', 'v', 'o' }, '<c-l>', '<c-w>l', { silent = true, noremap = true })
-vim.keymap.set({ 'n', 'v', 'o' }, '<c-j>', '<c-w>j', { silent = true, noremap = true })
-vim.keymap.set({ 'n', 'v', 'o' }, '<c-k>', '<c-w>k', { silent = true, noremap = true })
+vim.keymap.set("n", "<leader>w", "<c-w>", { desc = "Windows", remap = true })
+vim.keymap.set("n", "<leader>h", "<C-W>s", { desc = "Split Window Below", remap = true })
+vim.keymap.set("n", "<leader>v", "<C-W>v", { desc = "Split Window Right", remap = true })
+vim.keymap.set("n", "<leader>wd", "<C-W>c", { desc = "Delete Window", remap = true })
+
+-- Move to window using the <ctrl> hjkl keys
+vim.keymap.set("n", "<C-h>", "<C-w>h", { desc = "Go to Left Window", remap = true })
+vim.keymap.set("n", "<C-j>", "<C-w>j", { desc = "Go to Lower Window", remap = true })
+vim.keymap.set("n", "<C-k>", "<C-w>k", { desc = "Go to Upper Window", remap = true })
+vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Go to Right Window", remap = true })
+
+-- buffers
+vim.keymap.set("n", "[b", "<cmd>bprevious<cr>", { desc = "Prev Buffer" })
+vim.keymap.set("n", "]b", "<cmd>bnext<cr>", { desc = "Next Buffer" })
+vim.keymap.set("n", "<leader>bb", "<cmd>e #<cr>", { desc = "Switch to Other Buffer" })
+vim.keymap.set("n", "<leader>`", "<cmd>e #<cr>", { desc = "Switch to Other Buffer" })
+vim.keymap.set("n", "<leader>bD", "<cmd>:bd<cr>", { desc = "Delete Buffer and Window" })
 
 -- line numbers
-vim.keymap.set('n', '<leader>nn', '<cmd> set nu! <cr>', { silent = true, desc = 'Toggle line number' })
-vim.keymap.set('n', '<leader>ii', '<cmd> set rnu! <cr>', { silent = true, desc = 'Toggle relative number' })
-vim.keymap.set('n', '<leader>ll', '<cmd> set invlist <cr>', { silent = true, desc = 'Toggle list chars' })
-vim.keymap.set('n', '<leader>pp', '<cmd> set invpaste <cr>', { silent = true, desc = 'Toggle paste mode' })
+vim.keymap.set('n', '<leader>un', '<cmd> set nu! <cr>', { silent = true, desc = 'Toggle line number' })
+vim.keymap.set('n', '<leader>ui', '<cmd> set rnu! <cr>', { silent = true, desc = 'Toggle relative number' })
+vim.keymap.set('n', '<leader>ul', '<cmd> set invlist <cr>', { silent = true, desc = 'Toggle list chars' })
+vim.keymap.set('n', '<leader>up', '<cmd> set invpaste <cr>', { silent = true, desc = 'Toggle paste mode' })
 
 -- Don't copy the replaced text after pasting in visual mode
 -- https://vim.fandom.com/wiki/Replace_a_word_with_yanked_text#Alternative_mapping_for_paste
@@ -86,3 +100,30 @@ vim.keymap.set("i", "<A-j>", "<esc><cmd>m .+1<cr>==gi", { desc = "Move down" })
 vim.keymap.set("i", "<A-k>", "<esc><cmd>m .-2<cr>==gi", { desc = "Move up" })
 vim.keymap.set("v", "<A-j>", ":m '>+1<cr>gv=gv", { desc = "Move down" })
 vim.keymap.set("v", "<A-k>", ":m '<-2<cr>gv=gv", { desc = "Move up" })
+
+-- new file
+vim.keymap.set("n", "<leader>fn", "<cmd>enew<cr>", { desc = "New File" })
+
+vim.keymap.set("n", "<leader>xl", "<cmd>lopen<cr>", { desc = "Location List" })
+vim.keymap.set("n", "<leader>xq", "<cmd>copen<cr>", { desc = "Quickfix List" })
+
+vim.keymap.set("n", "[q", vim.cmd.cprev, { desc = "Previous Quickfix" })
+vim.keymap.set("n", "]q", vim.cmd.cnext, { desc = "Next Quickfix" })
+
+-- commenting
+vim.keymap.set("n", "gco", "o<esc>Vcx<esc><cmd>normal gcc<cr>fxa<bs>", { desc = "Add Comment Below" })
+vim.keymap.set("n", "gcO", "O<esc>Vcx<esc><cmd>normal gcc<cr>fxa<bs>", { desc = "Add Comment Above" })
+
+-- Add undo break-points
+vim.keymap.set("i", ",", ",<c-g>u")
+vim.keymap.set("i", ".", ".<c-g>u")
+vim.keymap.set("i", ";", ";<c-g>u")
+
+-- Clear search, diff update and redraw
+-- taken from runtime/lua/_editor.lua
+vim.keymap.set(
+  "n",
+  "<leader>ur",
+  "<Cmd>nohlsearch<Bar>diffupdate<Bar>normal! <C-L><CR>",
+  { desc = "Redraw / Clear hlsearch / Diff Update" }
+)
