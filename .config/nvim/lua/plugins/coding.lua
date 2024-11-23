@@ -1,3 +1,4 @@
+-- Faster coding with features such as snippets, autocompletion, and more.
 return {
   {
     -- Autocompletion
