@@ -273,7 +273,8 @@ return {
   {
     'lukoshkin/trailing-whitespace',
     event = { "BufReadPost", "BufNewFile" },
-    commit = "2d4aeb132973da15edbe0d093ce836563ee2aef1",
+    -- commit = "2d4aeb132973da15edbe0d093ce836563ee2aef1",
+    config = true,
   },
 
   -- highlight interesting words
