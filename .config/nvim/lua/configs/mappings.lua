@@ -17,7 +17,7 @@ vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagn
 -- Clear search with <esc>
 vim.keymap.set({ "i", "n" }, "<esc>", "<cmd>noh<cr><esc>", { desc = "Escape and Clear hlsearch" })
 
--- go to  beginning and end
+-- go to beginning and end
 vim.keymap.set({ 'n', 'v', 'o' }, 'H', '^', { silent = true, noremap = true })
 vim.keymap.set({ 'n', 'v', 'o' }, 'L', 'g_', { silent = true, noremap = true })
 
@@ -39,6 +39,12 @@ vim.keymap.set("n", "]b", "<cmd>bnext<cr>", { desc = "Next Buffer" })
 vim.keymap.set("n", "<leader>bb", "<cmd>e #<cr>", { desc = "Switch to Other Buffer" })
 vim.keymap.set("n", "<leader>`", "<cmd>e #<cr>", { desc = "Switch to Other Buffer" })
 vim.keymap.set("n", "<leader>bD", "<cmd>:bd<cr>", { desc = "Delete Buffer and Window" })
+vim.keymap.set("n", "<leader>bd", function()
+  Snacks.bufdelete()
+end, { desc = "Delete Buffer" })
+vim.keymap.set("n", "<leader>bo", function()
+  Snacks.bufdelete.other()
+end, { desc = "Delete Other Buffers" })
 
 -- line numbers
 vim.keymap.set('n', '<leader>un', '<cmd> set nu! <cr>', { silent = true, desc = 'Toggle line number' })
@@ -50,9 +56,10 @@ vim.keymap.set('n', '<leader>up', '<cmd> set invpaste <cr>', { silent = true, de
 -- https://vim.fandom.com/wiki/Replace_a_word_with_yanked_text#Alternative_mapping_for_paste
 vim.keymap.set('v', 'p', 'p:let @+=@0<CR>:let @"=@0<CR>', { silent = true })
 
--- go to  beginning and end
+-- go to beginning and end
 vim.keymap.set('i', '<c-b>', '<esc>^i', { desc = 'Beginning of line' })
 vim.keymap.set('i', '<c-e>', '<end>', { desc = 'End of line' })
+
 -- navigate within insert mode
 vim.keymap.set('i', '<c-h>', '<left>', { desc = 'Move left' })
 vim.keymap.set('i', '<c-l>', '<right>', { desc = 'Move right' })
@@ -127,3 +134,13 @@ vim.keymap.set(
   "<Cmd>nohlsearch<Bar>diffupdate<Bar>normal! <C-L><CR>",
   { desc = "Redraw / Clear hlsearch / Diff Update" }
 )
+
+-- floating terminal
+vim.keymap.set("n", "<c-/>", function() Snacks.terminal(nil, {}) end, { desc = "Terminal" })
+vim.keymap.set("n", "<c-_>", function() Snacks.terminal(nil, {}) end, { desc = "which_key_ignore" })
+
+-- Terminal Mappings
+vim.keymap.set("t", "<C-/>", "<cmd>close<cr>", { desc = "Hide Terminal" })
+vim.keymap.set("t", "<c-_>", "<cmd>close<cr>", { desc = "which_key_ignore" })
+
+vim.keymap.set("n", "<leader>gb", function() Snacks.git.blame_line() end, { desc = "Git Blame Line" })

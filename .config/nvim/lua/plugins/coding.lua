@@ -7,10 +7,7 @@ return {
     version = '*',
     event = "InsertEnter",
     opts = {
-      keymap = {
-        preset = 'enter',
-        ["<C-y>"] = { "select_and_accept" },
-      },
+      keymap = { preset = 'default' },
 
       appearance = {
         use_nvim_cmp_as_default = false,
@@ -34,7 +31,7 @@ return {
           auto_show_delay_ms = 200,
         },
         ghost_text = {
-          enabled = vim.g.ai_cmp,
+          enabled = true,
         },
       },
 

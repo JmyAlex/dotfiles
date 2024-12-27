@@ -50,6 +50,7 @@ return {
             normal = { c = { fg = colors.fg, bg = colors.bg } },
             inactive = { c = { fg = colors.fg, bg = colors.bg } },
           },
+          disabled_filetypes = { statusline = { "dashboard", "alpha", "ministarter", "snacks_dashboard" } },
         },
         sections = {
           -- these are to remove the defaults
@@ -220,47 +221,6 @@ return {
       -- Now don't forget to initialize lualine
       lualine.setup(config)
     end,
-  },
-
-  -- Add indentation guides even on blank lines
-  {
-    'lukas-reineke/indent-blankline.nvim',
-    -- event = { "BufReadPost", "BufNewFile" },
-    cmd = { "IBLToggle", "IBLEnable", "IBLDisable" },
-    opts = {
-      indent = {
-        char = "│",
-        tab_char = "│",
-      },
-      scope = { enabled = false },
-      exclude = {
-        filetypes = {
-          "help",
-          "terminal",
-          "lazy",
-          "lspinfo",
-          "TelescopePrompt",
-          "TelescopeResults",
-          "mason",
-          "notify",
-          "toggleterm",
-          "",
-        },
-        buftypes = {
-          "terminal",
-        },
-      },
-    },
-    main = 'ibl',
-  },
-
-  {
-    'akinsho/toggleterm.nvim',
-    version = "*",
-    config = true,
-    keys = {
-      { "<leader>T", "<cmd>ToggleTerm direction=float<cr>", mode = "n", desc = "[T]oggle terminal" },
-    }
   },
 
   -- icons
