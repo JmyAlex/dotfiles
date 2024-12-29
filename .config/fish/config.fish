@@ -84,6 +84,8 @@ function fkill
     fi'
 end
 
+# ALT-C - cd into the selected directory
+bind "ç" fzf-cd-widget
 
 # Catppuccin color palette
 

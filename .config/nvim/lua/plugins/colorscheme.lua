@@ -29,6 +29,7 @@ return {
             beacon = true,
             mason = true,
             symbols_outline = true,
+            blink_cmp = true,
           },
         })
       }

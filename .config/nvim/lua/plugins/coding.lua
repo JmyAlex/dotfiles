@@ -1,11 +1,58 @@
+local icons = {
+  kinds = {
+    Array         = " ",
+    Boolean       = "󰨙 ",
+    Class         = " ",
+    Codeium       = "󰘦 ",
+    Color         = " ",
+    Control       = " ",
+    Collapsed     = " ",
+    Constant      = "󰏿 ",
+    Constructor   = " ",
+    Copilot       = " ",
+    Enum          = " ",
+    EnumMember    = " ",
+    Event         = " ",
+    Field         = " ",
+    File          = " ",
+    Folder        = " ",
+    Function      = "󰊕 ",
+    Interface     = " ",
+    Key           = " ",
+    Keyword       = " ",
+    Method        = "󰊕 ",
+    Module        = " ",
+    Namespace     = "󰦮 ",
+    Null          = " ",
+    Number        = "󰎠 ",
+    Object        = " ",
+    Operator      = " ",
+    Package       = " ",
+    Property      = " ",
+    Reference     = " ",
+    Snippet       = "󱄽 ",
+    String        = " ",
+    Struct        = "󰆼 ",
+    Supermaven    = " ",
+    TabNine       = "󰏚 ",
+    Text          = " ",
+    TypeParameter = " ",
+    Unit          = " ",
+    Value         = " ",
+    Variable      = "󰀫 ",
+  },
+}
+
 -- Faster coding with features such as snippets, autocompletion, and more.
 return {
   {
     -- Autocompletion
     "saghen/blink.cmp",
-    dependencies = 'rafamadriz/friendly-snippets',
     version = '*',
     event = "InsertEnter",
+    dependencies = {
+      "rafamadriz/friendly-snippets",
+    },
     opts = {
       keymap = { preset = 'default' },
 
@@ -42,10 +89,24 @@ return {
         default = { 'lsp', 'path', 'snippets', 'buffer' },
       },
     },
-    opts_extend = { "sources.default" },
+    opts_extend = {
+      "sources.completion.enabled_providers",
+      "sources.default",
+    },
     config = function(_, opts)
       require("blink.cmp").setup(opts)
     end
+  },
+
+  -- add icons
+  {
+    "saghen/blink.cmp",
+    opts = function(_, opts)
+      opts.appearance = opts.appearance or {}
+      opts.appearance.kind_icons = vim.tbl_extend("keep", {
+        Color = "██", -- Use block instead of icon for color items to make swatches more usable
+      }, icons.kinds)
+    end,
   },
 
   -- lazydev
@@ -63,15 +124,6 @@ return {
           },
         },
       },
-    },
-  },
-
-  -- catppuccin support
-  {
-    "catppuccin",
-    optional = true,
-    opts = {
-      integrations = { blink_cmp = true },
     },
   },
 

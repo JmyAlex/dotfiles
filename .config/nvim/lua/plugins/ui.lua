@@ -232,14 +232,6 @@ return {
   -- cursorline
   { 'rainbowhxch/beacon.nvim', opts = {}, event = { "BufReadPost", "BufNewFile" } },
 
-  -- highlight whitespace
-  {
-    'lukoshkin/trailing-whitespace',
-    event = { "BufReadPost", "BufNewFile" },
-    -- commit = "2d4aeb132973da15edbe0d093ce836563ee2aef1",
-    config = true,
-  },
-
   -- highlight interesting words
   {
     'dvoytik/hi-my-words.nvim',

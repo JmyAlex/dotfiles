@@ -47,9 +47,7 @@ vim.keymap.set("n", "<leader>bo", function()
 end, { desc = "Delete Other Buffers" })
 
 -- line numbers
-vim.keymap.set('n', '<leader>un', '<cmd> set nu! <cr>', { silent = true, desc = 'Toggle line number' })
-vim.keymap.set('n', '<leader>ui', '<cmd> set rnu! <cr>', { silent = true, desc = 'Toggle relative number' })
-vim.keymap.set('n', '<leader>ul', '<cmd> set invlist <cr>', { silent = true, desc = 'Toggle list chars' })
+vim.keymap.set('n', '<leader>uC', '<cmd> set invlist <cr>', { silent = true, desc = 'Toggle list chars' })
 vim.keymap.set('n', '<leader>up', '<cmd> set invpaste <cr>', { silent = true, desc = 'Toggle paste mode' })
 
 -- Don't copy the replaced text after pasting in visual mode
