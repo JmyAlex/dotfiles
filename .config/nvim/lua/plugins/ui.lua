@@ -226,6 +226,9 @@ return {
   -- icons
   { "nvim-tree/nvim-web-devicons", lazy = true },
 
+  -- ui components
+  { "MunifTanjim/nui.nvim", lazy = true },
+
   -- cursorline
   { 'rainbowhxch/beacon.nvim', opts = {}, event = { "BufReadPost", "BufNewFile" } },
 

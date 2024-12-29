@@ -41,6 +41,6 @@ set -g status-left "#[fg=$thm_blue,bold] \uebc8 #S "
 set -g status-right " #{b:pane_current_path}  #h \uef37 %a %b %d \uf4ab %R #{tmux_mode_indicator}"
 
 setw -g window-status-format "#I:#W #{?window_last_flag,\uf464 ,}#{?window_activity_flag,\uf192 ,}#{?window_zoomed_flag,\uf002 ,}"
-setw -g window-status-current-format "👉 #I:#W #{?window_zoomed_flag,\uf002 ,}"
+setw -g window-status-current-format " #I:#W #{?window_zoomed_flag,\uf002 ,}"
 
 # vim: ft=tmux
