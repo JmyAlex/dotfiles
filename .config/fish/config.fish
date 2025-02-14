@@ -63,7 +63,7 @@ alias vim="nvim"
 #alias cat=bat
 alias df=duf
 alias ps=procs
-alias tm_session="tmux new-session -d -s $(pwd | xargs basename)"
+alias tm_session="tmux new-session -d -s $(basename $PWD)"
 
 function generate_tags --description "Generate ctags and cscope for C"
     find -name '*.[hc]' -exec ctags '{}' + ; find -name '*.[hc]' -exec cscope -b '{}' +

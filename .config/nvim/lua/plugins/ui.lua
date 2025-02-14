@@ -229,9 +229,6 @@ return {
   -- ui components
   { "MunifTanjim/nui.nvim", lazy = true },
 
-  -- cursorline
-  { 'rainbowhxch/beacon.nvim', opts = {}, event = { "BufReadPost", "BufNewFile" } },
-
   -- highlight interesting words
   {
     'dvoytik/hi-my-words.nvim',
