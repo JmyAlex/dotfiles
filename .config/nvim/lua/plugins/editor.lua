@@ -284,6 +284,11 @@ return {
     -- Optional dependencies
     -- dependencies = { { "echasnovski/mini.icons", opts = {} } },
     dependencies = { "nvim-tree/nvim-web-devicons" }, -- use if prefer nvim-web-devicons
+    keys = {
+      {
+        "<leader>-", "<cmd>Oil<cr>", mode = { "n", "v" }, desc = "Oil file explorer",
+      },
+    },
   },
 
   -- search/replace in multiple files
