@@ -8,6 +8,12 @@
 [diff]
     tool = vimdiff
     renameLimit = 0
+    renames = copies
+    context = 3
+    interHunkContext = 10
+    algorithm = histogram
+    colorMoved = plain
+    mnemonicPrefix = true
 
 [alias]
     #add
@@ -118,6 +124,41 @@
 
 [core]
     editor = nvim
+    compression = 9
+    whitespace = error
+    preloadindex = true
+
+[status]
+    branch = true
+    showStash = true
+    showUnrackedFiles = all
+
+[push]
+    autoSetupRemote = true
+    default = current
+    ; followTags = true
+
+[pull]
+    default = current
+    rebase = true
+
+[rebase]
+    autoStash = true
+    missingCommitsCheck = warn
+
+[branch]
+    sort = -committerdate
+
+[tag]
+    sort = -taggerdate
+
+[fetch]
+    prune = true
+    pruneTags = true
+    all = true
+
+[help]
+    autocorrect = prompt
 
 [format]
     ; pretty = fuller
