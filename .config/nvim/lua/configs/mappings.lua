@@ -76,7 +76,7 @@ vim.keymap.set('n', '=-', 'V`]=', { noremap = true })
 vim.keymap.set('n', 'S', 'i<cr><esc>^mwgk:silent! s/\v +$//<cr>:noh<cr>`w', { noremap = true })
 
 -- Don't jump when using * for search
-vim.keymap.set('n', '*', '*<c-o>', { noremap = true })
+-- vim.keymap.set('n', '*', '*<c-o>', { noremap = true })
 
 -- Keep search matches in the middle of the window.
 vim.keymap.set('n', 'n', 'nzzzv', { noremap = true })
