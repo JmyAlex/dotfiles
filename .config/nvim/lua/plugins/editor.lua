@@ -385,6 +385,13 @@ return {
       words = { enabled = true },
       terminal = { enabled = true },
     },
+    keys = {
+      { "<leader>bd", function() Snacks.bufdelete() end, desc = "Delete Buffer" },
+      { "<leader>gg", function() Snacks.lazygit() end, desc = "Lazygit" },
+      { "<leader>gb", function() Snacks.git.blame_line() end, desc = "Git Blame Line" },
+      { "<c-/>",      function() Snacks.terminal() end, desc = "Toggle Terminal" },
+      { "<c-_>",      function() Snacks.terminal() end, desc = "which_key_ignore" },
+    },
     init = function()
       vim.api.nvim_create_autocmd("User", {
         pattern = "VeryLazy",
