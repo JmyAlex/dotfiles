@@ -34,7 +34,7 @@ set -g status-right-style 'none'
 set -g status-left-style 'none'
 
 setw -g window-status-style default
-setw -g window-status-activity-style fg=$thm_red,bg=$thm_bg
+setw -g window-status-activity-style fg=$thm_black4,bg=$thm_bg
 setw -g window-status-last-style fg=$thm_black4,bold,bg=$thm_bg
 setw -g window-status-current-style fg=$thm_fg,bold,bg=$thm_gray
 setw -g window-status-bell-style default
@@ -42,7 +42,7 @@ setw -g window-status-bell-style default
 set -g status-left "#[fg=$thm_blue,bold] #{?client_prefix,󰠠 ,#[dim]󰤂 }#[bold,nodim] #S "
 set -g status-right " #{b:pane_current_path} 󰒋 #h"
 
-setw -g window-status-format "#I:#W #{?window_last_flag,\uf464 ,}#{?window_activity_flag,\uf192 ,}#{?window_zoomed_flag,\uf002 ,}"
+setw -g window-status-format "#I:#W #[fg=$thm_yellow]#{?window_last_flag,\uf464 ,}#[fg=$thm_red]#{?window_activity_flag,\uf192 ,}"
 setw -g window-status-current-format " #I:#W #{?window_zoomed_flag,\uf002 ,}"
 
 # vim: ft=tmux
