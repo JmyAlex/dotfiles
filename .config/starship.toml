@@ -2,9 +2,33 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
 # Inserts a blank line between shell prompts
-add_newline = false
+add_newline = true
 
 palette = "catppuccin_frappe"
+
+format = """
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_commit\
+$git_state\
+$docker_context\
+$package\
+$python\
+$c\
+$cmake\
+$aws\
+$direnv\
+$env_var\
+$sudo\
+$cmd_duration\
+$jobs\
+$os\
+$container\
+$time\
+$line_break\
+$character"""
 
 # Replace the '❯' symbol in the prompt with '➜'
 # [character] # The name of the module we are configuring is 'character'
@@ -13,29 +37,58 @@ palette = "catppuccin_frappe"
 # Disable the package module, hiding it from the prompt completely
 [package]
 disabled = true
+symbol = '󰏗 '
 
-[line_break]
-disabled = true
+[time]
+disabled = false
+style = 'surface2'
+time_format = "%R" # Hour:Minute Format
+format = '[ $time]($style)'
 
 [git_branch]
 format = '[$symbol$branch(:$remote_branch)]($style) '
 
-[git_status]
-disabled = true
-
 [cmd_duration]
-disabled = true
-
-[c]
-disabled = true
+min_time = 500
+style = 'surface2'
+format = ' [󱫑 $duration]($style) '
 
 [directory]
 style = "bold lavender"
-truncation_length = 1
-fish_style_pwd_dir_length = 1
+truncation_length = 3
+# fish_style_pwd_dir_length = 1
+truncation_symbol = '…/'
+truncate_to_repo = false
+read_only ="  "
 
+[directory.substitutions]
+'Documents' = '󰈙'
+'Downloads' = ' '
+'Music' = ' '
+'Pictures' = ' '
 
+[python]
+style = 'yellow'
+symbol = ' '
+format = '[${symbol}${pyenv_prefix}(${version} )(\($virtualenv\) )]($style)'
+# pyenv_version_name = true
+# pyenv_prefix = ''
 
+[jobs]
+symbol = ' '
+style = 'red'
+
+[aws]
+symbol = ' '
+style = 'yellow'
+format = '[$symbol($profile )(\[$duration\] )]($style)'
+
+[docker_context]
+symbol = ' '
+style = 'blue'
+format = '[$symbol]($style) $path'
+detect_files = ['docker-compose.yml', 'docker-compose.yaml', 'Dockerfile']
+detect_extensions = ['Dockerfile']
 
 [palettes.catppuccin_frappe]
 rosewater = "#f2d5cf"
