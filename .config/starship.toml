@@ -74,6 +74,12 @@ format = '[${symbol}${pyenv_prefix}(${version} )(\($virtualenv\) )]($style)'
 # pyenv_version_name = true
 # pyenv_prefix = ''
 
+[c]
+format = '[$symbol($version(-$name) )]($style)'
+
+[cmake]
+format = '[$symbol($version )]($style)'
+
 [jobs]
 symbol = ' '
 style = 'red'
