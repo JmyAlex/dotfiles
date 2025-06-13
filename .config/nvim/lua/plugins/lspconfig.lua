@@ -55,7 +55,7 @@ return {
           map('<leader>ca', vim.lsp.buf.code_action, 'Code Action')
 
           map('gd', vim.lsp.buf.definition, 'Goto Definition')
-          map('gr', require('fzf-lua').lsp_references, 'Goto References')
+          map('gr', vim.lsp.buf.references, 'Goto References')
           map('gI', vim.lsp.buf.implementation, 'Goto Implementation')
           map('gy', vim.lsp.buf.type_definition, 'Goto T[y]pe Definition')
           map('gD', vim.lsp.buf.declaration, 'Goto Declaration')
