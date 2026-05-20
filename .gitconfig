@@ -156,9 +156,17 @@
     prune = true
     pruneTags = true
     all = true
+    parallel = 10
 
 [help]
     autocorrect = prompt
 
 [format]
     ; pretty = fuller
+
+[checkout]
+	workers = 10
+[http]
+	maxRequests = 10
+[submodule]
+	fetchJobs = 10
