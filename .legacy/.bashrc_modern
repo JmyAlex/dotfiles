@@ -1,0 +1,66 @@
+# Only run for interactive shell
+[[ $- != *i* ]] && return
+
+# Better history
+export HISTSIZE=50000
+export HISTFILESIZE=100000
+export HISTCONTROL=ignoreboth:erasedups
+export HISTTIMEFORMAT='%F %T '
+shopt -s histappend
+shopt -s cmdhist
+shopt -s lithist
+
+# Share history between terminals
+PROMPT_COMMAND='history -a; history -n'
+
+# Better globbing
+shopt -s globstar      # ** recursive glob
+shopt -s nullglob      # no literal *.txt if no matches
+shopt -s dotglob       # include hidden files in globs
+shopt -s extglob       # extended patterns
+
+# Better cd behavior
+shopt -s autocd        # type directory name to cd into it
+shopt -s cdspell       # fix small typos in cd
+shopt -s dirspell      # fix directory spelling during completion
+shopt -s checkwinsize
+
+# Completion
+if [[ -f /etc/bash_completion ]]; then
+    . /etc/bash_completion
+fi
+
+# Fish-like command-not-found hints on Ubuntu
+if [[ -f /etc/bash_command_not_found ]]; then
+    . /etc/bash_command_not_found
+fi
+
+# Useful aliases
+alias ls='ls --color=auto --group-directories-first'
+alias ll='ls -lah'
+alias la='ls -A'
+alias grep='grep --color=auto'
+alias ip='ip --color=auto'
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+
+# Safer defaults
+alias rm='rm -I'
+alias cp='cp -i'
+alias mv='mv -i'
+
+# Git aliases
+alias gs='git status'
+alias gd='git diff'
+alias gl='git log --oneline --graph --decorate --all'
+alias ga='git add'
+alias gc='git commit'
+alias gp='git push'
+
+# Better prompt with git branch
+parse_git_branch() {
+    git branch --show-current 2>/dev/null
+}
+
+PS1='\[\e[32m\]\u@\h\[\e[0m\]:\[\e[34m\]\w\[\e[33m\]$(__git_ps1 " (%s)" 2>/dev/null)\[\e[0m\]\$ '

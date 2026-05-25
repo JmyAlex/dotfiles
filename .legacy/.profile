@@ -16,10 +16,27 @@ export XDG_ETC_DIR="$HOME/etc"
 export XDG_BIN_DIR="$HOME/bin"
 export XDG_TMP_DIR="$HOME/tmp"
 
+# Default locale: English language and UTF-8 character encoding.
 export LANG="en_US.UTF-8"
-export LC_CTYPE="en_US.UTF-8"
-export LC_ALL="en_US.UTF-8"
-export EDITOR=vim
+
+# Character encoding rules for terminal applications.
+# Usually inherited from LANG; set explicitly only if needed.
+# export LC_CTYPE="en_US.UTF-8"
+
+# Force all locale categories to this locale.
+# Generally avoid setting permanently; useful for temporary overrides.
+# export LC_ALL="en_US.UTF-8"
+
+# Add local user binaries
+export PATH="$HOME/.local/bin:$HOME/bin:$PATH"
+
+# Default editor
+export EDITOR=nvim
+export VISUAL=nvim
+
+# Less behavior
+export LESS='-R -M -i'
+export LESSHISTFILE=-
 
 export DPMS_STANDBY=180
 export DPMS_SUSPEND=360
