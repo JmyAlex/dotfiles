@@ -1,0 +1,4 @@
+theme = Catppuccin Frappe
+font-family = Menlo
+font-size = 15
+scrollback-limit = 4294967295
