@@ -1,16 +1,23 @@
-set fish_greeting ""
+set -g fish_greeting ""
 
-set -x TERM "xterm-256color"
+# set -x TERM "xterm-256color"
 
 #locale
-set -x LANG "en_US.UTF-8"
-set -x LC_CTYPE "en_US.UTF-8"
-set -x LC_ALL "en_US.UTF-8"
-set -x EDITOR "nvim"
+# set -x LANG "en_US.UTF-8"
+# set -x LC_CTYPE "en_US.UTF-8"
+# set -x LC_ALL "en_US.UTF-8"
 
+set -gx EDITOR nvim
+set -gx VISUAL nvim
+set -gx PAGER less
 
-set -gx PATH "$HOME/bin" $PATH
-set -gx PATH "$HOME/.cargo/bin" $PATH
+set -gx LESS "-R -M -i"
+set -gx LESSHISTFILE -
+
+fish_add_path ~/bin
+fish_add_path ~/.local/bin
+fish_add_path ~/.cargo/bin
+fish_add_path /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/
 
 # colored GCC warnings and errors
 set -gx GCC_COLORS 'error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quote=01'
@@ -20,25 +27,8 @@ set -Ux FZF_DEFAULT_OPTS "\
 --color=fg:#c6d0f5,header:#e78284,info:#ca9ee6,pointer:#f2d5cf \
 --color=marker:#f2d5cf,fg+:#c6d0f5,prompt:#ca9ee6,hl+:#e78284"
 
-#export HIGHLIGHT_STYLE=clarity
-export MANPAGER="sh -c 'ansifilter | col -bx | bat -l man -p'"
-export LS_COLORS="$(vivid generate catppuccin-frappe)"
-
-#XDG
-# System
-#set -x XDG_DATA_DIRS /usr/share /usr/local/share
-#set -x XDG_CONFIG_DIRS /etc/xdg
-
-# User
-set -x XDG_CACHE_HOME $HOME/.cache
-set -x XDG_CONFIG_HOME $HOME/.config
-set -x XDG_DATA_HOME $HOME/.local/share
-set -x XDG_DESKTOP_DIR $HOME/Desktop
-set -x XDG_DOWNLOAD_DIR $HOME/Downloads
-set -x XDG_DOCUMENTS_DIR $HOME/Documents
-set -x XDG_MUSIC_DIR $HOME/Music
-set -x XDG_PICTURES_DIR $HOME/Pictures
-set -x XDG_VIDEOS_DIR $HOME/Videos
+set -gx MANPAGER "sh -c 'col -bx | bat -l man -p'"
+set -gx LS_COLORS (vivid generate catppuccin-frappe)
 
 #navigation
 function ... ; cd ../.. ; end
@@ -61,8 +51,9 @@ alias vssh="ssh -p 3022 developer@127.0.0.1"
 alias vim="nvim"
 #alias find="fd"
 #alias cat=bat
-alias df=duf
-alias ps=procs
+# alias df=duf
+# alias ps=procs
+alias delta="delta --syntax-theme Catppuccin-frappe"
 
 function tm_session --description "Create tmux session with name of PWD"
     set --local session_name $(basename $PWD)
@@ -77,15 +68,8 @@ function fzf_snippet
     ls -d --no-icons ~/snippets/* | fzf --multi --preview-window=up:50% --preview 'cat {}' | xargs cat | xclip
 end
 
-# fkill - kill process
-function fkill
-    bash -c '
-    pid=$(ps -ef | sed 1d | fzf-tmux -m | awk "{print \\$2}")
-
-    if [ "x$pid" != "x" ]
-        then
-        kill -${1:-9} $pid
-    fi'
+function croot
+    cd (git rev-parse --show-toplevel)
 end
 
 # ALT-C - cd into the selected directory
