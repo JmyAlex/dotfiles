@@ -1,12 +1,7 @@
+# Disable fish greeting message
 set -g fish_greeting ""
 
-# set -x TERM "xterm-256color"
-
-#locale
-# set -x LANG "en_US.UTF-8"
-# set -x LC_CTYPE "en_US.UTF-8"
-# set -x LC_ALL "en_US.UTF-8"
-
+# Set environment variables
 set -gx EDITOR nvim
 set -gx VISUAL nvim
 set -gx PAGER less
@@ -14,14 +9,13 @@ set -gx PAGER less
 set -gx LESS "-R -M -i"
 set -gx LESSHISTFILE -
 
+# Set $PATH
 fish_add_path ~/bin
 fish_add_path ~/.local/bin
 fish_add_path ~/.cargo/bin
 fish_add_path /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/
 
-# colored GCC warnings and errors
-set -gx GCC_COLORS 'error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quote=01'
-
+# fzf theme
 set -Ux FZF_DEFAULT_OPTS "\
 --color=bg+:#414559,bg:#303446,spinner:#f2d5cf,hl:#e78284 \
 --color=fg:#c6d0f5,header:#e78284,info:#ca9ee6,pointer:#f2d5cf \
@@ -37,22 +31,11 @@ function ..... ; cd ../../../.. ; end
 
 #eza
 alias ls="eza --group-directories-first --icons"
-alias lth="ls -ls modified"
-alias l="ls -F --icons"
-alias lg="eza --long --git"
+alias ll="ls --all --long -F"
+alias lth="ls --long --sort modified"
+alias lg="ls --long --git"
 
-#default ls
-#alias l="ls -CF"
-alias ll="ls -alF"
-alias la="ls -A"
-alias lc="colorls"
-
-alias vssh="ssh -p 3022 developer@127.0.0.1"
 alias vim="nvim"
-#alias find="fd"
-#alias cat=bat
-# alias df=duf
-# alias ps=procs
 alias delta="delta --syntax-theme Catppuccin-frappe"
 
 function tm_session --description "Create tmux session with name of PWD"
@@ -64,10 +47,6 @@ function generate_tags --description "Generate ctags and cscope for C"
     find -name '*.[hc]' -exec ctags '{}' + ; find -name '*.[hc]' -exec cscope -b '{}' +
 end
 
-function fzf_snippet
-    ls -d --no-icons ~/snippets/* | fzf --multi --preview-window=up:50% --preview 'cat {}' | xargs cat | xclip
-end
-
 function croot
     cd (git rev-parse --show-toplevel)
 end
@@ -76,11 +55,9 @@ end
 bind "ç" fzf-cd-widget
 
 # Catppuccin color palette
-
 # --> special
 set -l foreground c6d0f5
 set -l selection 414559
-
 # --> palette
 set -l teal 81c8be
 set -l flamingo eebebe
@@ -92,7 +69,6 @@ set -l green a6d189
 set -l yellow e5c890
 set -l blue 8caaee
 set -l gray 737994
-
 # Syntax Highlighting
 set -g fish_color_normal $foreground
 set -g fish_color_command $blue
@@ -109,19 +85,17 @@ set -g fish_color_operator $pink
 set -g fish_color_escape $flamingo
 set -g fish_color_autosuggestion $gray
 set -g fish_color_cancel $red
-
 # Prompt
 set -g fish_color_cwd $yellow
 set -g fish_color_user $teal
 set -g fish_color_host $blue
-
 # Completion Pager
 set -g fish_pager_color_progress $gray
 set -g fish_pager_color_prefix $pink
 set -g fish_pager_color_completion $foreground
 set -g fish_pager_color_description $gray
 
-
+# tool setup
 starship init fish | source
 zoxide init fish | source
 fzf --fish | source
