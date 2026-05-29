@@ -6,13 +6,13 @@
     ;template = ~/.git-commit-template
 
 [diff]
-    tool = vimdiff
+    tool = nvimdiff
     renameLimit = 0
     renames = copies
     context = 3
     interHunkContext = 10
     algorithm = histogram
-    colorMoved = plain
+    colorMoved = zebra
     mnemonicPrefix = true
 
 [alias]
@@ -115,18 +115,26 @@
     tool = meld
 
 [merge]
-    tool = meld
+    tool = nvimdiff
+    conflictStyle = zdiff3
     renameLimit = 0
     keepBackup = false
 
 [mergetool]
     keepBackup = false
+    prompt = false
+
+[mergetool "nvimdiff"]
+    cmd = "nvim -d \"$MERGED\" \"$LOCAL\" \"$BASE\" \"$REMOTE\" -c 'wincmd J | wincmd ='"
 
 [core]
     editor = nvim
     compression = 9
     whitespace = error
     preloadindex = true
+
+[difftool "nvimdiff"]
+    cmd = "nvim -d \"$LOCAL\" \"$REMOTE\""
 
 [status]
     branch = true
