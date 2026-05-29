@@ -196,7 +196,34 @@ return {
       statuscolumn = { enabled = true },
       words = { enabled = true },
       terminal = { enabled = true },
-      picker = { enabled = true },
+      picker = {
+        enabled = true,
+        layout = { preset = "ivy_split" },
+        sources = {
+          grep = {
+            hidden = true,
+          },
+          grep_word = {
+            hidden = true,
+          },
+        },
+        win = {
+          input = {
+            keys = {
+              ["<C-n>"] = { "history_forward", mode = { "i", "n" } },
+              ["<C-p>"] = { "history_back", mode = { "i", "n" } },
+            },
+          },
+        },
+        formatters = {
+          file = {
+            -- Set to false to disable truncation and show the full path
+            truncate = false,
+            -- Optional: display the file name before the path
+            filename_first = true,
+          },
+        },
+      },
     },
     keys = {
       -- Top Pickers & Explorer
