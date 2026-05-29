@@ -31,12 +31,25 @@ function ..... ; cd ../../../.. ; end
 
 #eza
 alias ls="eza --group-directories-first --icons"
-alias ll="ls --all --long -F"
-alias lth="ls --long --sort modified"
-alias lg="ls --long --git"
+alias ll="eza --group-directories-first --icons --all --long --header"
+alias lth="eza --icons --long --sort modified"
+alias lg="eza --group-directories-first --icons --long --all --git"
+alias lb='eza -lah --sort=size'
+alias lt='eza --tree --level=2 --icons'
+alias lta='eza --tree --level=3 --all --icons'
 
 alias vim="nvim"
 alias delta="delta --syntax-theme Catppuccin-frappe"
+
+if status --is-interactive
+    abbr --add gl git log
+    abbr --add gd git diff
+    abbr --add gc git commit
+    abbr --add gb git branch
+    abbr --add gca git commit --amend
+    abbr --add gco git checkout
+    abbr --add gs git status
+end
 
 function tm_session --description "Create tmux session with name of PWD"
     set --local session_name $(basename $PWD)
