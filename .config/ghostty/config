@@ -1,4 +1,40 @@
 theme = Catppuccin Frappe
+
 font-family = Menlo
 font-size = 15
-scrollback-limit = 4294967295
+
+window-padding-x = 8
+window-padding-y = 8
+
+background-opacity = 0.95
+
+shell-integration = fish
+
+macos-option-as-alt = true
+
+# Tabs
+keybind = ctrl+a>c=new_tab
+keybind = ctrl+a>x=close_surface
+
+# Splits
+keybind = ctrl+a>shift+h=new_split:right
+keybind = ctrl+a>shift+v=new_split:down
+
+# Navigate splits
+keybind = ctrl+a>h=goto_split:left
+keybind = ctrl+a>j=goto_split:bottom
+keybind = ctrl+a>k=goto_split:top
+keybind = ctrl+a>l=goto_split:right
+
+# Zoom split
+keybind = ctrl+a>z=toggle_split_zoom
+
+# Next/previous tab
+keybind = ctrl+a>n=next_tab
+keybind = ctrl+a>p=previous_tab
+
+# Send CTRL+A
+keybind = ctrl+a>ctrl+a=text:\x01
+
+# Open scrollback file
+keybind = ctrl+a>o=write_scrollback_file:open
