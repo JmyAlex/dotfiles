@@ -196,6 +196,11 @@ return {
       statuscolumn = { enabled = true },
       words = { enabled = true },
       terminal = { enabled = true },
+      win = {
+        wo = {
+          listchars = "tab:⟶ ,eol:¬,extends:❯,precedes:❮,trail:␣",
+        },
+      },
       picker = {
         enabled = true,
         layout = { preset = "ivy_split" },
