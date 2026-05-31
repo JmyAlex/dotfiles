@@ -2,6 +2,18 @@
     name = Oleksandr Solovov
     email = oleksandr.solovov@celeno.com
 
+[core]
+    editor = nvim
+    compression = 9
+    whitespace = error
+    preloadindex = true
+    pager = "less -FRX"
+
+[status]
+    branch = true
+    showStash = true
+    showUnrackedFiles = all
+
 [commit]
     ;template = ~/.git-commit-template
 
@@ -15,104 +27,8 @@
     colorMoved = zebra
     mnemonicPrefix = true
 
-[alias]
-    #add
-    a = add
-    au = add -u                                                     # add only tracked files
-    chunkyadd = add --patch                                         # stage commits chunk by chunk
-
-    #branch
-    b = branch
-    ba = branch -a
-
-    #commit
-    c = commit -m                                                   # commit with message
-    ci = commit
-    cia = commit --amend
-    amend = commit --amend                                          # ammend your last commit
-
-    #checkout
-    co = checkout
-    nb = checkout -b                                                # create and switch to a new branch (mnemonic: "git new branch branchname...")
-
-    # cherry-pick
-    cp = cherry-pick -x                                             # grab a change from a branch
-
-    #diff
-    d = diff --color-words
-    dh = diff HEAD
-    dc = diff --staged                                              # diff staged changes
-    dw = diff --word-diff
-    dcw = diff --color-words
-    last = diff HEAD^                                               # diff last committed change
-
-    #log
-    l = log -C --decorate
-    lf = log --pretty=fuller
-    ls = log -C --stat --decorate
-    lsp = log -C --stat -p --decorate
-    l1 = log --oneline --decorate
-    l2 = log --graph --oneline --all --decorate
-
-    changes = log --pretty=format:\"%h %cr %cn %Cgreen%s%Creset\" --name-status
-    short = log --pretty=format:\"%h %cr %cn %Cgreen%s%Creset\"
-    simple = log --pretty=format:\" * %s\"
-    shortnocolor = log --pretty=format:\"%h %cr %cn %s\"
-
-    # pull
-    pl = pull # pull
-
-    # push
-    ps = push # push
-
-    # rebase
-    rc = rebase --continue # continue rebase
-    rs = rebase --skip # skip rebase
-
-    # remote
-    r = remote -v # show remotes (verbose)
-
-    # reset
-    unstage = reset HEAD # remove files from index (tracking)
-    uncommit = reset --soft HEAD^ # go back before last commit, with files in uncommitted state
-    filelog = log -u # show changes to a file
-    mt = mergetool # fire up the merge tool
-
-    # stash
-    ss = stash # stash changes
-    sl = stash list # list stashes
-    sa = stash apply # apply stash (restore changes)
-    sd = stash drop # drop stashes (destory changes)
-
-    # status
-    s = status # status
-    st = status # status
-    stat = status # status
-    su = status -uno
-
-    # tag
-    t = tag -n # show tags with <n> lines of each tag message
-
-    # svn helpers
-    svnr = svn rebase
-    svnd = svn dcommit
-    svnl = svn log --oneline --show-commit
-
-    fp = format-patch
-    ; git format-patch -k -1 8c0923328
-    dt = difftool
-    g = grep
-    gn = grep -n
-
-    # via http://blog.apiaxle.com/post/handy-git-tips-to-stop-you-getting-fired/
-    snapshot = !git stash save "snapshot: $(date)" && git stash apply "stash@{0}"
-    snapshots = !git stash list --grep snapshot
-
-    #via http://stackoverflow.com/questions/5188320/how-can-i-get-a-list-of-git-branches-ordered-by-most-recent-commit
-    recent-branches = !git for-each-ref --count=5 --sort=-committerdate refs/heads/ --format='%(refname:short)'
-
-[meld]
-    tool = meld
+[difftool "nvimdiff"]
+    cmd = "nvim -d \"$LOCAL\" \"$REMOTE\""
 
 [merge]
     tool = nvimdiff
@@ -127,19 +43,57 @@
 [mergetool "nvimdiff"]
     cmd = "nvim -d \"$MERGED\" \"$LOCAL\" \"$BASE\" \"$REMOTE\" -c 'wincmd J | wincmd ='"
 
-[core]
-    editor = nvim
-    compression = 9
-    whitespace = error
-    preloadindex = true
+[alias]
+    #add
+    a = add
+    au = add -u # add only tracked files
 
-[difftool "nvimdiff"]
-    cmd = "nvim -d \"$LOCAL\" \"$REMOTE\""
+    #branch
+    b = branch
+    ba = branch -a
 
-[status]
-    branch = true
-    showStash = true
-    showUnrackedFiles = all
+    #commit
+    c = commit -m  # commit with message
+    cia = commit --amend
+
+    #checkout
+    co = checkout
+
+    # cherry-pick
+    cp = cherry-pick -x # grab a change from a branch
+
+    #diff
+    d = diff --color-words
+    dc = diff --staged # diff staged changes
+    last = diff HEAD^ # diff last committed change
+
+    #log
+    l = log -C --decorate
+    lf = log --pretty=fuller
+    ls = log -C --stat --decorate
+    lsp = log -C --stat --patch --decorate
+    l1 = log --oneline --decorate
+    l2 = log --graph --oneline --all --decorate
+    hist = log --graph --pretty=format:'%C(yellow)%h%Creset %C(cyan)%ad%Creset %C(green)%<(15,trunc)%an%Creset %C(auto)%d%Creset %s' --date=short --all
+    small = log --pretty=format:'%C(yellow)%h%Creset %C(cyan)%ad%Creset %C(green)%<(15,trunc)%an%Creset %C(auto)%d%Creset %s' --date=short
+    file = log --follow --stat
+    mine = "!f() { base=${1:-main}; git log \"$base\"..HEAD --graph --decorate --oneline; }; f"
+    diffbase = "!f() { base=${1:-main}; git diff \"$base\"...HEAD; }; f"
+
+    # remote
+    r = remote -v # show remotes (verbose)
+
+    # reset
+    unstage = reset HEAD # remove files from index (tracking)
+    uncommit = reset --soft HEAD^ # go back before last commit, with files in uncommitted state
+
+    mt = mergetool
+    dt = difftool
+
+    # status
+    s = status --short --branch --untracked-files=no
+
+    fp = format-patch -k -1
 
 [push]
     autoSetupRemote = true
@@ -174,7 +128,9 @@
 
 [checkout]
 	workers = 10
+
 [http]
 	maxRequests = 10
+
 [submodule]
 	fetchJobs = 10
