@@ -74,3 +74,39 @@ api.nvim_create_autocmd("TextYankPost", {
 api.nvim_create_autocmd( "BufReadPost", {
   command = [[if line("'\"") > 1 && line("'\"") <= line("$") | execute "normal! g`\"" | endif]],
 })
+
+-- workaround to remove ^M in Snacks preview
+vim.api.nvim_create_autocmd("User", {
+  pattern = "VeryLazy",
+  callback = function()
+    local preview = require("snacks.picker.preview")
+    local orig_file = preview.file
+
+    preview.file = function(ctx)
+      orig_file(ctx)
+
+      vim.schedule(function()
+        if not vim.api.nvim_buf_is_valid(ctx.buf) then
+          return
+        end
+
+        local lines = vim.api.nvim_buf_get_lines(ctx.buf, 0, -1, false)
+        local changed = false
+
+        for i, line in ipairs(lines) do
+          local fixed = line:gsub("\r$", "")
+          if fixed ~= line then
+            lines[i] = fixed
+            changed = true
+          end
+        end
+
+        if changed then
+          vim.bo[ctx.buf].modifiable = true
+          vim.api.nvim_buf_set_lines(ctx.buf, 0, -1, false, lines)
+          vim.bo[ctx.buf].modifiable = false
+        end
+      end)
+    end
+  end,
+})
