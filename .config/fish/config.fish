@@ -48,7 +48,7 @@ if status --is-interactive
     abbr --add gb git branch
     abbr --add gca git commit --amend
     abbr --add gco git checkout
-    abbr --add gs git status
+    abbr --add gs git status --short --branch --untracked-files=no
 end
 
 function tm_session --description "Create tmux session with name of PWD"
@@ -62,6 +62,10 @@ end
 
 function croot
     cd (git rev-parse --show-toplevel)
+end
+
+function sshx
+    env TERM=xterm-256color ssh $argv
 end
 
 # ALT-C - cd into the selected directory
