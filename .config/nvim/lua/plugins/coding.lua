@@ -109,7 +109,6 @@ return {
     end,
   },
 
-  -- lazydev
   {
     "saghen/blink.cmp",
     opts = {
@@ -127,6 +126,7 @@ return {
     },
   },
 
+  -- lazydev
   {
     "folke/lazydev.nvim",
     ft = "lua",

@@ -238,4 +238,13 @@ return {
       { "<leader>u2", "<cmd>HiMyWordsClear<cr>", desc = "HiMyWords Clear" },
     },
   },
+
+  {
+    'nvim-mini/mini.trailspace',
+    version = '*',
+    event = "VeryLazy",
+    opts = {
+      only_in_normal_buffers = true
+    },
+  },
 }
