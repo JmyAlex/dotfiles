@@ -21,8 +21,13 @@ set -Ux FZF_DEFAULT_OPTS "\
 --color=fg:#c6d0f5,header:#e78284,info:#ca9ee6,pointer:#f2d5cf \
 --color=marker:#f2d5cf,fg+:#c6d0f5,prompt:#ca9ee6,hl+:#e78284"
 
-set -gx MANPAGER "sh -c 'col -bx | bat -l man -p'"
+set -gx MANPAGER "sh -c 'col -bx | bat -l man --paging=always -p'"
 set -gx LS_COLORS (vivid generate catppuccin-frappe)
+
+# Disable Atuin's automatic keybindings
+set -gx ATUIN_NOBIND true
+
+set -gx LG_CONFIG_FILE "$HOME/.config/lazygit/config.yml"
 
 #navigation
 function ... ; cd ../.. ; end
@@ -40,10 +45,11 @@ alias lta='eza --tree --level=3 --all --icons'
 
 alias vim="nvim"
 alias delta="delta --syntax-theme Catppuccin-frappe"
+alias delta2="delta --features side-by-side"
 
 if status --is-interactive
     abbr --add gl git log
-    abbr --add gd git diff
+    abbr --add gd "git diff | delta"
     abbr --add gc git commit
     abbr --add gb git branch
     abbr --add gca git commit --amend
@@ -116,3 +122,26 @@ set -g fish_pager_color_description $gray
 starship init fish | source
 zoxide init fish | source
 fzf --fish | source
+atuin init fish | source
+
+function fish_user_key_bindings
+    # First, load fzf's internal bindings if they exist
+    if type -q fzf_key_bindings
+        fzf_key_bindings
+    end
+
+    # Erase fzf's history binding explicitly
+    bind --erase \cr
+    if bind -M insert >/dev/null 2>&1
+        bind -M insert --erase \cr
+    end
+
+    # Explicitly bind Ctrl+R to Atuin for Emacs/Standard and Vi Insert modes
+    bind \cr _atuin_search
+    bind -M insert \cr _atuin_search
+end
+
+# Added by LM Studio CLI (lms)
+set -gx PATH $PATH /Users/jeremy/.lmstudio/bin
+# End of LM Studio CLI section
+
