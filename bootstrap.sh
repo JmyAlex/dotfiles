@@ -99,9 +99,6 @@ echo "Clonning github repos..."
 
 git clone https://github.com/JmyAlex/dotfiles.git $HOME/Github/dotfiles
 
-# tmux plugins
-git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
-
 #FIXME install font https://github.com/belluzj/fantasque-sans
 
 #install fzf
@@ -123,6 +120,10 @@ ln -s ~/Github/dotfiles/.inputrc ~/.inputrc
 ln -s ~/Github/dotfiles/.config/fish/config.fish ~/.config/fish/config.fish
 ln -s ~/Github/dotfiles/.clang-format ~/.clang-format
 ln -s ~/Github/dotfiles/.config/starship.toml ~/.config/starship.toml
+ln -s ~/Github/dotfiles/.config/tmux ~/.config/tmux
+
+# tmux plugins (gitignored, lives inside the symlinked config dir)
+git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm
 
 mkdir -p $HOME/.local/share/mc/skins && cd $HOME/.local/share/mc/skins && git clone https://github.com/catppuccin/mc.git && ln -s -f ./mc/catppuccin.ini .
 
