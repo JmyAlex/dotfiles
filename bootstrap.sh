@@ -48,18 +48,28 @@ declare -a DEV_PACK=(
 )
 
 # procs
-# exa
+# eza
 # bat
 # duf
+# ripgrep
 # fd-find
 # sd
 # git-delta
 # htop
 # iotop
 # atop
-# ripgrep
 # openfortivpn
 # cargo vivid
+# yazi
+# tldr
+# flux-markdown
+# lazygit
+# btop
+# zoxide
+# atuin
+
+# television/tv
+# tuxedo
 
 declare -a BREW_LIST=(
     bat

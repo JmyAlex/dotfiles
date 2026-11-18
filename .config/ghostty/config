@@ -12,6 +12,9 @@ shell-integration = fish
 
 macos-option-as-alt = true
 
+bell-features = audio,attention,title
+bell-audio-path = /System/Library/Sounds/Glass.aiff
+
 # Tabs
 keybind = ctrl+a>c=new_tab
 keybind = ctrl+a>x=close_surface

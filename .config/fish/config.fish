@@ -55,6 +55,7 @@ if status --is-interactive
     abbr --add gca git commit --amend
     abbr --add gco git checkout
     abbr --add gs git status --short --branch --untracked-files=no
+    abbr --add gsu git status --short --branch
 end
 
 function tm_session --description "Create tmux session with name of PWD"
@@ -145,3 +146,6 @@ end
 set -gx PATH $PATH /Users/jeremy/.lmstudio/bin
 # End of LM Studio CLI section
 
+for _f in $HOME/.config/herdr/plugins/github/herdr-automatic-rename-*/shell/hook.fish
+    test -r "$_f"; and source "$_f"; and break
+end

@@ -92,6 +92,7 @@
 
     # status
     s = status --short --branch --untracked-files=no
+    su = status --short --branch
 
     fp = format-patch -k -1
 
