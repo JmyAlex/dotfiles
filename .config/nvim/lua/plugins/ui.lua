@@ -7,33 +7,22 @@ return {
     event = "VeryLazy",
     config = function ()
       local lualine = require('lualine')
-      local colors_theme = require("catppuccin.palettes").get_palette("frappe")
+      local C = require("catppuccin.palettes").get_palette("frappe")
 
-      local colors = {
-        bg       = colors_theme.mantle,
-        fg       = colors_theme.text,
-        yellow   = colors_theme.yellow,
-        cyan     = colors_theme.sapphire,
-        darkblue = colors_theme.teal,
-        green    = colors_theme.green,
-        orange   = colors_theme.peach,
-        violet   = colors_theme.mauve,
-        magenta  = colors_theme.pink,
-        blue     = colors_theme.blue,
-        red      = colors_theme.red,
+      -- The whole statusline takes the color of the current mode
+      local theme = {
+        normal = { c = { fg = C.base, bg = C.blue } },
+        insert = { c = { fg = C.base, bg = C.green } },
+        visual = { c = { fg = C.base, bg = C.mauve } },
+        replace = { c = { fg = C.base, bg = C.red } },
+        command = { c = { fg = C.base, bg = C.peach } },
+        terminal = { c = { fg = C.base, bg = C.teal } },
+        inactive = { c = { fg = C.text, bg = C.mantle } },
       }
 
       local conditions = {
-        buffer_not_empty = function()
-          return vim.fn.empty(vim.fn.expand('%:t')) ~= 1
-        end,
         hide_in_width = function()
-          return vim.fn.winwidth(0) > 80
-        end,
-        check_git_workspace = function()
-          local filepath = vim.fn.expand('%:p:h')
-          local gitdir = vim.fn.finddir('.git', filepath .. ';')
-          return gitdir and #gitdir > 0 and #gitdir < #filepath
+          return vim.o.columns > 80
         end,
       }
 
@@ -43,14 +32,9 @@ return {
           -- Disable sections and component separators
           component_separators = '',
           section_separators = '',
-          theme = {
-            -- We are going to use lualine_c an lualine_x as left and
-            -- right section. Both are highlighted by c theme .  So we
-            -- are just setting default looks o statusline
-            normal = { c = { fg = colors.fg, bg = colors.bg } },
-            inactive = { c = { fg = colors.fg, bg = colors.bg } },
-          },
-          disabled_filetypes = { statusline = { "dashboard", "alpha", "ministarter", "snacks_dashboard" } },
+          theme = theme,
+          globalstatus = true,
+          disabled_filetypes = { statusline = { "snacks_dashboard" } },
         },
         sections = {
           -- these are to remove the defaults
@@ -59,15 +43,6 @@ return {
           lualine_y = {},
           lualine_z = {},
           -- These will be filled later
-          lualine_c = {},
-          lualine_x = {},
-        },
-        inactive_sections = {
-          -- these are to remove the defaults
-          lualine_a = {},
-          lualine_b = {},
-          lualine_y = {},
-          lualine_z = {},
           lualine_c = {},
           lualine_x = {},
         },
@@ -85,14 +60,16 @@ return {
 
       ins_left {
         function()
-          return '▊'
+          return ' '
         end,
-        color = { fg = colors.blue }, -- Sets highlighting of component
-        padding = { left = 0, right = 1 }, -- We don't need space before this
+        -- a colored space fills the whole cell; block glyphs like ▊ leave a gap
+        color = { bg = C.crust }, -- Sets highlighting of component
+        padding = 0, -- padding would be drawn in the edge color too
       }
 
       ins_left {
         'mode',
+        color = { gui = 'bold' },
       }
 
       ins_left {
@@ -100,22 +77,29 @@ return {
           return vim.fn.fnamemodify(vim.fn.getcwd(), ':t')
         end,
         icon = '',
-        color = { fg = colors.fg, gui = 'bold' },
+        color = { gui = 'bold' },
       }
 
       ins_left {
         'branch',
         icon = '',
-        color = { fg = colors.fg, gui = 'bold' },
+        color = { gui = 'bold' },
       }
 
       ins_left {
         'diff',
+        -- reuse the counts gitsigns already has instead of running git again
+        source = function()
+          local gs = vim.b.gitsigns_status_dict
+          if gs then
+            return { added = gs.added, modified = gs.changed, removed = gs.removed }
+          end
+        end,
         symbols = { added = ' ', modified = ' ', removed = ' ' },
         diff_color = {
-          added = { fg = colors.fg },
-          modified = { fg = colors.fg },
-          removed = { fg = colors.fg },
+          added = { fg = C.base },
+          modified = { fg = C.base },
+          removed = { fg = C.base },
         },
         cond = conditions.hide_in_width,
       }
@@ -125,10 +109,10 @@ return {
         sources = { 'nvim_diagnostic' },
         symbols = { error = ' ', warn = ' ', info = ' ', hint = ' ' },
         diagnostics_color = {
-          error = { fg = colors.fg },
-          warn = { fg = colors.fg },
-          info = { fg = colors.fg },
-          hint = { fg = colors.fg },
+          error = { fg = C.base },
+          warn = { fg = C.base },
+          info = { fg = C.base },
+          hint = { fg = C.base },
         },
         cond = conditions.hide_in_width,
       }
@@ -144,78 +128,61 @@ return {
       -- Add components to right sections
 
       ins_right {
-        function ()
-          local search = vim.fn.searchcount({ maxcount = 0 })
-          if next(search) ~= nil then
-            if search.current > 0 and vim.v.hlsearch ~= 0 then
-              return search.current .. "/" .. search.total
-            else
-              return ""
-            end
-          end
-        end,
+        'searchcount',
+        maxcount = 999,
+        timeout = 500,
         icon = ' ',
       }
 
-      ins_right { 'location', color = { fg = colors.fg, gui = 'bold' } }
+      ins_right { 'location', color = { gui = 'bold' } }
 
       ins_right {
         function ()
-          if not vim.opt.expandtab:get() then
-            return "Tab:" .. vim.opt.tabstop:get() .. " "
-          else
-            local size = vim.opt.shiftwidth:get()
-            if size == 0 then
-              size = vim.opt.tabstop:get()
-            end
-            return "Spaces:" .. size .. " "
+          if not vim.bo.expandtab then
+            return "Tab:" .. vim.bo.tabstop
           end
+          local size = vim.bo.shiftwidth
+          if size == 0 then
+            size = vim.bo.tabstop
+          end
+          return "Spaces:" .. size
         end
       }
 
       ins_right {
-        'o:encoding', -- option component same as &encoding in viml
-        fmt = string.upper, -- I'm not sure why it's upper case either ;)
+        'encoding', -- file encoding, empty for buffers without a file
+        fmt = string.upper,
         cond = conditions.hide_in_width,
-        color = { fg = colors.fg, gui = 'bold' },
+        color = { gui = 'bold' },
       }
 
       ins_right {
         'fileformat',
         fmt = string.upper,
         icons_enabled = false, -- I think icons are cool but Eviline doesn't have them. sigh
-        color = { fg = colors.fg, gui = 'bold' },
+        color = { gui = 'bold' },
       }
 
       ins_right {
-        -- Lsp server name .
+        -- Lsp servers attached to the current buffer
         function()
-          local msg = ''
-          local buf_ft = vim.api.nvim_get_option_value('filetype', {buf = 0})
-          local clients = vim.lsp.get_clients()
-          if next(clients) == nil then
-            return msg
-          end
-          for _, client in ipairs(clients) do
-            local filetypes = client.config.filetypes
-            if filetypes and vim.fn.index(filetypes, buf_ft) ~= -1 then
-              return client.name
-            end
-          end
-          return msg
+          local names = vim.tbl_map(function(client)
+            return client.name
+          end, vim.lsp.get_clients({ bufnr = 0 }))
+          return table.concat(names, ', ')
         end,
         icon = ' ',
-        color = { fg = colors.fg, gui = 'bold' },
+        color = { gui = 'bold' },
       }
 
-      ins_right { 'progress', color = { fg = colors.fg, gui = 'bold' } }
+      ins_right { 'progress', color = { gui = 'bold' } }
 
       ins_right {
         function()
-          return '▊'
+          return ' '
         end,
-        color = { fg = colors.blue },
-        padding = { left = 1 },
+        color = { bg = C.crust },
+        padding = 0,
       }
 
       -- Now don't forget to initialize lualine
