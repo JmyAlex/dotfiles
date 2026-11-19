@@ -2,21 +2,6 @@
 local autocmd = vim.api.nvim_create_autocmd
 local api = vim.api
 
--- Disable statusline in dashboard
-autocmd("FileType", {
-  pattern = "alpha",
-  callback = function()
-    vim.opt.laststatus = 0
-  end,
-})
-
-autocmd("BufUnload", {
-  buffer = 0,
-  callback = function()
-    vim.opt.laststatus = 3
-  end,
-})
-
 -- Resize splits when the window is resized
 autocmd("VimResized", {
     pattern = "*",
@@ -52,21 +37,23 @@ autocmd("BufEnter", {
 })
 
 -- lua files tabbing
-autocmd("BufWinEnter", {
-  command = "set expandtab tabstop=2 shiftwidth=2",
-  pattern = "*.lua"
+autocmd("FileType", {
+  command = "setlocal expandtab tabstop=2 shiftwidth=2",
+  pattern = "lua"
 })
 
 -- git commit
 autocmd("FileType", {
-  command = "set tw=68 spell",
+  command = "setlocal tw=68 spell",
   pattern = "gitcommit"
 })
 
 -- Highlight on yank
 local yankGrp = api.nvim_create_augroup("YankHighlight", { clear = true })
 api.nvim_create_autocmd("TextYankPost", {
-  command = "silent! lua vim.highlight.on_yank()",
+  callback = function()
+    vim.hl.on_yank()
+  end,
   group = yankGrp,
 })
 

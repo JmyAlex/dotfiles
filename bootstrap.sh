@@ -72,6 +72,7 @@ declare -a BREW_LIST=(
     starship
     tldr
     tmux
+    tree-sitter-cli
     vivid
 )
 

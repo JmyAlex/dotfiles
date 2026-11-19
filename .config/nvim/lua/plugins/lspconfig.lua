@@ -5,44 +5,27 @@ return {
     event = { "BufReadPost", "BufNewFile", "BufWritePre" },
     dependencies = {
       "mason.nvim",
-      { "mason-org/mason-lspconfig.nvim", config = function() end },
+      "mason-org/mason-lspconfig.nvim",
 
       -- Useful status updates for LSP
       -- NOTE: `opts = {}` is the same as calling `require('fidget').setup({})`
       { 'j-hui/fidget.nvim', opts = {} },
-
-      {
-        'SmiteshP/nvim-navic',
-        lazy = true,
-        dependencies = {
-          {
-            'utilyre/barbecue.nvim',
-            opts = {
-              attach_navic = false,
-              show_modified = true,
-              theme = "catppuccin",
-            },
-          },
-        },
-      },
     },
     config = function ()
-      local signs = {
-        { name = "DiagnosticSignError", text = " " },
-        { name = "DiagnosticSignWarn", text = " " },
-        { name = "DiagnosticSignHint", text = " " },
-        { name = "DiagnosticSignInfo", text = " " },
-      }
-
-      for _, sign in ipairs(signs) do
-        vim.fn.sign_define(sign.name, { texthl = sign.name, text = sign.text, numhl = "" })
-      end
-
-      -- vim.diagnostic.config({ virtual_text = false, })
-
-      local navic = require("nvim-navic")
+      vim.diagnostic.config({
+        signs = {
+          text = {
+            [vim.diagnostic.severity.ERROR] = " ",
+            [vim.diagnostic.severity.WARN] = " ",
+            [vim.diagnostic.severity.HINT] = " ",
+            [vim.diagnostic.severity.INFO] = " ",
+          },
+        },
+        -- virtual_text = false,
+      })
 
       --  This function gets run when an LSP connects to a particular buffer.
+      --  Goto mappings (gd, gr, gI, gy, gD) are provided by Snacks picker.
       vim.api.nvim_create_autocmd('LspAttach', {
         callback = function(event)
 
@@ -54,15 +37,8 @@ return {
           map('<leader>cr', vim.lsp.buf.rename, 'Rename')
           map('<leader>ca', vim.lsp.buf.code_action, 'Code Action')
 
-          map('gd', vim.lsp.buf.definition, 'Goto Definition')
-          map('gr', vim.lsp.buf.references, 'Goto References')
-          map('gI', vim.lsp.buf.implementation, 'Goto Implementation')
-          map('gy', vim.lsp.buf.type_definition, 'Goto T[y]pe Definition')
-          map('gD', vim.lsp.buf.declaration, 'Goto Declaration')
-
           -- See `:help K` for why this keymap
           map('K', vim.lsp.buf.hover, 'Hover Documentation')
-          map('<C-k>', vim.lsp.buf.signature_help, 'Signature Documentation')
 
           local client = vim.lsp.get_client_by_id(event.data.client_id)
 
@@ -94,43 +70,26 @@ return {
             })
           end
 
-          navic.attach(client, event.buf)
-
           -- inlay hints
           if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint, event.buf) then
               vim.lsp.inlay_hint.enable(true, { bufnr = event.buf })
           end
 
           -- code lens
-          -- if client and client.supports_method(vim.lsp.protocol.Methods.textDocument_codeLens) then
-          --   vim.lsp.codelens.refresh()
-          --   vim.api.nvim_create_autocmd({ "BufEnter", "CursorHold", "InsertLeave" }, {
-          --     buffer = event.buf,
-          --     callback = vim.lsp.codelens.refresh,
-          --   })
+          -- if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_codeLens, event.buf) then
+          --   vim.lsp.codelens.enable(true, { bufnr = event.buf })
           -- end
 
         end
       })
 
       local servers = {
-        clangd = {
-          settings = {
-            C = {
-              codeLens = {
-                enable = true,
-              },
-              hint = {
-                enable = true,
-              },
-            },
-          },
-        },
+        clangd = {},
         bashls = {},
         -- gopls = {},
         pyright = {},
         -- rust_analyzer = {},
-        -- tsserver = {},
+        -- ts_ls = {},
 
         lua_ls = {
           settings = {
@@ -154,22 +113,20 @@ return {
         },
       }
 
-      -- nvim-cmp supports additional completion capabilities, so broadcast that to servers
-      local capabilities = vim.lsp.protocol.make_client_capabilities()
-      capabilities = vim.tbl_deep_extend('force', capabilities, require('blink.cmp').get_lsp_capabilities())
+      -- blink.cmp supports additional completion capabilities, so broadcast that to all servers
+      vim.lsp.config('*', { capabilities = require('blink.cmp').get_lsp_capabilities() })
 
-      -- Ensure the servers above are installed
-      local mason_lspconfig = require 'mason-lspconfig'
+      -- Server configs are merged on top of the defaults shipped by nvim-lspconfig
+      for name, config in pairs(servers) do
+        vim.lsp.config(name, config)
+      end
 
-      mason_lspconfig.setup {
+      -- Ensure the servers above are installed; installed servers are enabled with vim.lsp.enable()
+      require('mason-lspconfig').setup {
         ensure_installed = vim.tbl_keys(servers),
-        automatic_enable = true,
-        handlers = {
-          function(server_name)
-            local server = servers[server_name] or {}
-            server.capabilities = vim.tbl_deep_extend('force', {}, capabilities, server.capabilities or {})
-            require('lspconfig')[server_name].setup(server)
-          end,
+        automatic_enable = {
+          -- installed as a formatter for conform, not as a language server
+          exclude = { "stylua" },
         },
       }
     end,
@@ -213,8 +170,4 @@ return {
       end)
     end,
   },
-
-  { "mason-org/mason.nvim", version = "^1.0.0" },
-  { "mason-org/mason-lspconfig.nvim", version = "^1.0.0" },
 }
-

@@ -19,8 +19,7 @@ vim.keymap.set({ "i", "n" }, "<esc>", "<cmd>noh<cr><esc>", { desc = "Escape and 
 vim.keymap.set({ 'n', 'v', 'o' }, 'H', '^', { silent = true, noremap = true })
 vim.keymap.set({ 'n', 'v', 'o' }, 'L', 'g_', { silent = true, noremap = true })
 
--- splits
-vim.keymap.set("n", "<leader>w", "<c-w>", { desc = "Windows", remap = true })
+-- splits (<leader>w proxies <c-w> via which-key)
 vim.keymap.set("n", "<leader>h", "<C-W>s", { desc = "Split Window Below", remap = true })
 vim.keymap.set("n", "<leader>v", "<C-W>v", { desc = "Split Window Right", remap = true })
 vim.keymap.set("n", "<leader>wd", "<C-W>c", { desc = "Delete Window", remap = true })
@@ -39,8 +38,7 @@ vim.keymap.set("n", "<leader>`", "<cmd>e #<cr>", { desc = "Switch to Other Buffe
 vim.keymap.set("n", "<leader>bD", "<cmd>:bd<cr>", { desc = "Delete Buffer and Window" })
 
 -- line numbers
-vim.keymap.set('n', '<leader>uC', '<cmd> set invlist <cr>', { silent = true, desc = 'Toggle list chars' })
-vim.keymap.set('n', '<leader>up', '<cmd> set invpaste <cr>', { silent = true, desc = 'Toggle paste mode' })
+vim.keymap.set('n', '<leader>uv', '<cmd> set invlist <cr>', { silent = true, desc = 'Toggle list chars' })
 
 -- Don't copy the replaced text after pasting in visual mode
 -- https://vim.fandom.com/wiki/Replace_a_word_with_yanked_text#Alternative_mapping_for_paste
@@ -86,10 +84,6 @@ vim.keymap.set('v', '>', '>gv', { noremap = true })
 -- Reselect last-pasted text
 vim.keymap.set('n', 'gp', '`[v`]', { noremap = true })
 
--- gi already moves to "last place you exited insert mode", so we'll map gI to
--- something similar: move to last change
-vim.keymap.set('n', 'gI', '`.', { noremap = true })
-
 -- Move Lines
 vim.keymap.set("n", "<A-j>", "<cmd>m .+1<cr>==", { desc = "Move down" })
 vim.keymap.set("n", "<A-k>", "<cmd>m .-2<cr>==", { desc = "Move up" })
@@ -103,9 +97,6 @@ vim.keymap.set("n", "<leader>fn", "<cmd>enew<cr>", { desc = "New File" })
 
 vim.keymap.set("n", "<leader>xl", "<cmd>lopen<cr>", { desc = "Location List" })
 vim.keymap.set("n", "<leader>xq", "<cmd>copen<cr>", { desc = "Quickfix List" })
-
-vim.keymap.set("n", "[q", vim.cmd.cprev, { desc = "Previous Quickfix" })
-vim.keymap.set("n", "]q", vim.cmd.cnext, { desc = "Next Quickfix" })
 
 -- commenting
 vim.keymap.set("n", "gco", "o<esc>Vcx<esc><cmd>normal gcc<cr>fxa<bs>", { desc = "Add Comment Below" })

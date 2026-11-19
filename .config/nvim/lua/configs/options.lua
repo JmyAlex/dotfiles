@@ -23,8 +23,6 @@ opt.shiftwidth = 4
 opt.tabstop = 4
 opt.softtabstop = 4
 
-opt.encoding = 'utf-8'
-
 opt.fillchars = { eob = " " }
 opt.listchars = { tab = '⟶ ', eol='¬', extends='❯', precedes='❮', trail='␣' }
 opt.showbreak = '↪'
