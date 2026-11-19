@@ -9,6 +9,9 @@ return {
         c = { "clang-format" },
         cpp = { "clang-format" },
         sh = { "shfmt" },
+        bash = { "shfmt" },
+        python = { "ruff_organize_imports", "ruff_format" },
+        -- json, jsonc and yaml are formatted by jsonls / yamlls (LSP fallback)
       },
     },
 

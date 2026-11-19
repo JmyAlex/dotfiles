@@ -7,6 +7,9 @@ return {
       "mason.nvim",
       "mason-org/mason-lspconfig.nvim",
 
+      -- JSON/YAML schemas for jsonls and yamlls
+      { "b0o/SchemaStore.nvim", lazy = true, version = false },
+
       -- Useful status updates for LSP
       -- NOTE: `opts = {}` is the same as calling `require('fidget').setup({})`
       { 'j-hui/fidget.nvim', opts = {} },
@@ -41,6 +44,11 @@ return {
           map('K', vim.lsp.buf.hover, 'Hover Documentation')
 
           local client = vim.lsp.get_client_by_id(event.data.client_id)
+
+          -- hover for python is provided by pyright
+          if client and client.name == 'ruff' then
+            client.server_capabilities.hoverProvider = false
+          end
 
           -- The following two autocommands are used to highlight references of the
           -- word under your cursor when your cursor rests there for a little while.
@@ -87,7 +95,30 @@ return {
         clangd = {},
         bashls = {},
         -- gopls = {},
-        pyright = {},
+        pyright = {
+          settings = {
+            -- imports are organized by ruff
+            pyright = { disableOrganizeImports = true },
+          },
+        },
+        ruff = {},
+        jsonls = {
+          settings = {
+            json = {
+              schemas = require('schemastore').json.schemas(),
+              validate = { enable = true },
+            },
+          },
+        },
+        yamlls = {
+          settings = {
+            yaml = {
+              -- use SchemaStore.nvim's catalog instead of the built-in download
+              schemaStore = { enable = false, url = "" },
+              schemas = require('schemastore').yaml.schemas(),
+            },
+          },
+        },
         -- rust_analyzer = {},
         -- ts_ls = {},
 
@@ -141,9 +172,13 @@ return {
     build = ":MasonUpdate",
     opts_extend = { "ensure_installed" },
     opts = {
+      -- prefer system tools (e.g. Homebrew llvm's native clangd) and fall back to mason's
+      PATH = "append",
       ensure_installed = {
         "stylua",
         "shfmt",
+        "shellcheck", -- used by bashls for diagnostics
+        "clang-format",
       },
     },
     ---@param opts MasonSettings | {ensure_installed: string[]}

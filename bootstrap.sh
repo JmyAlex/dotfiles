@@ -122,6 +122,7 @@ ln -s ~/Github/dotfiles/.config/fish/config.fish ~/.config/fish/config.fish
 ln -s ~/Github/dotfiles/.clang-format ~/.clang-format
 ln -s ~/Github/dotfiles/.config/starship.toml ~/.config/starship.toml
 ln -s ~/Github/dotfiles/.config/tmux ~/.config/tmux
+ln -s ~/Github/dotfiles/.config/stylua ~/.config/stylua
 
 # tmux plugins (gitignored, lives inside the symlinked config dir)
 git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm
