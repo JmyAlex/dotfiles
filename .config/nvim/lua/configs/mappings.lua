@@ -40,9 +40,8 @@ vim.keymap.set("n", "<leader>bD", "<cmd>:bd<cr>", { desc = "Delete Buffer and Wi
 -- line numbers
 vim.keymap.set('n', '<leader>uv', '<cmd> set invlist <cr>', { silent = true, desc = 'Toggle list chars' })
 
--- Don't copy the replaced text after pasting in visual mode
--- https://vim.fandom.com/wiki/Replace_a_word_with_yanked_text#Alternative_mapping_for_paste
-vim.keymap.set('v', 'p', 'p:let @+=@0<CR>:let @"=@0<CR>', { silent = true })
+-- Don't copy the replaced text after pasting in visual mode (built-in `v_P`)
+vim.keymap.set('x', 'p', 'P', { silent = true })
 
 -- go to beginning and end
 vim.keymap.set('i', '<c-b>', '<esc>^i', { desc = 'Beginning of line' })

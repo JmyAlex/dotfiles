@@ -4,6 +4,12 @@ local g = vim.g
 g.mapleader = " "
 g.maplocalleader = ' '
 
+-- No remote plugins are used; the python3 provider check alone costs ~75ms when opening a .py file
+g.loaded_python3_provider = 0
+g.loaded_node_provider = 0
+g.loaded_perl_provider = 0
+g.loaded_ruby_provider = 0
+
 -- global statusline
 opt.laststatus = 3
 opt.showmode = false
@@ -11,6 +17,9 @@ opt.cmdheight = 0
 
 opt.title = true
 opt.clipboard = "unnamedplus"
+
+-- mason-installed tools, after system ones (e.g. Homebrew llvm's native clangd)
+vim.env.PATH = vim.env.PATH .. ":" .. vim.fn.stdpath("data") .. "/mason/bin"
 opt.cul = true -- cursor line
 
 -- Enable break indent
@@ -57,7 +66,6 @@ opt.swapfile = false
 -- Save undo history
 opt.undofile = true
 opt.undolevels = 3000
-opt.undoreload = 10000
 
 -- Decrease update time
 opt.updatetime = 250

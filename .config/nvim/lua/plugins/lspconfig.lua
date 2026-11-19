@@ -4,9 +4,6 @@ return {
     'neovim/nvim-lspconfig',
     event = { "BufReadPost", "BufNewFile", "BufWritePre" },
     dependencies = {
-      "mason.nvim",
-      "mason-org/mason-lspconfig.nvim",
-
       -- JSON/YAML schemas for jsonls and yamlls
       { "b0o/SchemaStore.nvim", lazy = true, version = false },
 
@@ -50,33 +47,7 @@ return {
             client.server_capabilities.hoverProvider = false
           end
 
-          -- The following two autocommands are used to highlight references of the
-          -- word under your cursor when your cursor rests there for a little while.
-          --    See `:help CursorHold` for information about when this is executed
-          --
-          -- When you move your cursor, the highlights will be cleared (the second autocommand).
-          if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_documentHighlight, event.buf) then
-            local highlight_augroup = vim.api.nvim_create_augroup('my-lsp-highlight', { clear = false })
-            vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, {
-              buffer = event.buf,
-              group = highlight_augroup,
-              callback = vim.lsp.buf.document_highlight,
-            })
-
-            vim.api.nvim_create_autocmd({ 'CursorMoved', 'CursorMovedI' }, {
-              buffer = event.buf,
-              group = highlight_augroup,
-              callback = vim.lsp.buf.clear_references,
-            })
-
-            vim.api.nvim_create_autocmd('LspDetach', {
-              group = vim.api.nvim_create_augroup('my-lsp-detach', { clear = true }),
-              callback = function(event2)
-                vim.lsp.buf.clear_references()
-                vim.api.nvim_clear_autocmds { group = 'my-lsp-highlight', buffer = event2.buf }
-              end,
-            })
-          end
+          -- references of the word under the cursor are highlighted by snacks.words
 
           -- inlay hints
           if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint, event.buf) then
@@ -102,20 +73,25 @@ return {
           },
         },
         ruff = {},
+        -- schemas are loaded in before_init, only when the server actually starts
         jsonls = {
+          before_init = function(_, config)
+            config.settings.json.schemas = require('schemastore').json.schemas()
+          end,
           settings = {
             json = {
-              schemas = require('schemastore').json.schemas(),
               validate = { enable = true },
             },
           },
         },
         yamlls = {
+          before_init = function(_, config)
+            config.settings.yaml.schemas = require('schemastore').yaml.schemas()
+          end,
           settings = {
             yaml = {
               -- use SchemaStore.nvim's catalog instead of the built-in download
               schemaStore = { enable = false, url = "" },
-              schemas = require('schemastore').yaml.schemas(),
             },
           },
         },
@@ -151,17 +127,23 @@ return {
       for name, config in pairs(servers) do
         vim.lsp.config(name, config)
       end
+      vim.lsp.enable(vim.tbl_keys(servers))
 
-      -- Ensure the servers above are installed; installed servers are enabled with vim.lsp.enable()
-      require('mason-lspconfig').setup {
-        ensure_installed = vim.tbl_keys(servers),
-        automatic_enable = {
-          -- installed as a formatter for conform, not as a language server
-          exclude = { "stylua" },
-        },
-      }
+      -- Installing missing servers doesn't need to block opening the file
+      vim.api.nvim_create_autocmd('User', {
+        pattern = 'VeryLazy',
+        once = true,
+        callback = function()
+          require('mason-lspconfig').setup {
+            ensure_installed = vim.tbl_keys(servers),
+            automatic_enable = false, -- enabled above
+          }
+        end,
+      })
     end,
   },
+
+  { "mason-org/mason-lspconfig.nvim", lazy = true, dependencies = { "mason.nvim" } },
 
   -- cmdline tools and lsp servers
   {
@@ -172,8 +154,8 @@ return {
     build = ":MasonUpdate",
     opts_extend = { "ensure_installed" },
     opts = {
-      -- prefer system tools (e.g. Homebrew llvm's native clangd) and fall back to mason's
-      PATH = "append",
+      -- mason's bin dir is appended to PATH in options.lua, so tools resolve without loading mason
+      PATH = "skip",
       ensure_installed = {
         "stylua",
         "shfmt",
@@ -187,11 +169,8 @@ return {
       local mr = require("mason-registry")
       mr:on("package:install:success", function()
         vim.defer_fn(function()
-          -- trigger FileType event to possibly load this newly installed LSP server
-          require("lazy.core.handler.event").trigger({
-            event = "FileType",
-            buf = vim.api.nvim_get_current_buf(),
-          })
+          -- start a newly installed LSP server in already open buffers
+          vim.cmd.doautoall("nvim.lsp.enable FileType")
         end, 100)
       end)
 

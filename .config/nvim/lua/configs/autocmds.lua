@@ -8,32 +8,21 @@ autocmd("VimResized", {
     command = "wincmd =",
 })
 
--- Only shown when not in insert mode so I don't go insane.
-local trailingGrp = api.nvim_create_augroup("trailing", { clear = true })
-autocmd(
-  { "InsertLeave" },
-  { pattern = "*", command = "set listchars+=trail:␣", group = trailingGrp }
-)
-autocmd(
-  { "InsertEnter" },
-  { pattern = "*", command = "set listchars-=trail:␣", group = trailingGrp }
-)
-
 -- show cursor line only in active window
 local cursorGrp = api.nvim_create_augroup("CursorLine", { clear = true })
 autocmd(
   { "InsertLeave", "WinEnter" },
-  { pattern = "*", command = "set cursorline", group = cursorGrp }
+  { pattern = "*", command = "setlocal cursorline", group = cursorGrp }
 )
 autocmd(
   { "InsertEnter", "WinLeave" },
-  { pattern = "*", command = "set nocursorline", group = cursorGrp }
+  { pattern = "*", command = "setlocal nocursorline", group = cursorGrp }
 )
 
--- Don't auto commenting new lines
-autocmd("BufEnter", {
+-- Don't auto commenting new lines (after ftplugins have set formatoptions)
+autocmd("FileType", {
   pattern = "*",
-  command = "set fo-=c fo-=r fo-=o",
+  command = "setlocal fo-=c fo-=r fo-=o",
 })
 
 -- lua files tabbing
