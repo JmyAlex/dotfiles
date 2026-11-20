@@ -3,81 +3,79 @@
 #turn on exit on error
 set -e
 
-declare -a MY_STUFF=(
-    wireshark
-    vlc
-    tmux
-    htop
-    git
-    mc
-    ssh
+declare -a OPTIONAL=(
     fortune
     cowsay
     highlight
     atool
-    curl
-    fish
 )
 
-declare -a DEV_PACK=(
+declare -a DEVELOPMENT=(
     build-essential
+    gcc-multilib
     gcc
+    ssh
     make
     cmake
+    ninja
     meld
     picocom
-    vlan
     wget
+    curl
     unzip
-    gcc-multilib
+    node
     valgrind
+    wireshark
+    vlc
+    tokei
+    uncrustify
+    ansible
+    llwm
 )
 
-# procs
-# eza
-# bat
-# duf
-# ripgrep
-# fd-find
-# sd
-# git-delta
-# htop
-# iotop
-# atop
-# openfortivpn
-# cargo vivid
-# yazi
-# tldr
-# flux-markdown
-# lazygit
-# btop
-# zoxide
-# atuin
-
-# television/tv
-# tuxedo
-
-declare -a BREW_LIST=(
+declare -a SHELL=(
+    fish
+    starship
+    zoxide
+    atuin
+    fzf
     bat
     eza
     fd
-    fish
-    fzf
-    midnight-commander
-    neovim
-    node
-    cmake
-    ripgrep
     sd
-    starship
+    procs
+    duf
+    ripgrep
     tldr
     tmux
-    tree-sitter-cli
     vivid
+    yazi
+    btop
+    htop
+    leaf-markdown-viewer
+    midnight-commander
+    neovim
+    tree-sitter-cli
+    worktrunk
+    jq
+    yq
 )
+
+declare -a GIT=(
+    git
+    git-delta
+    lazygit
+    hunk
+)
+
+# iotop
+# atop
+# television/tv
+# tuxedo
 
 declare -a BREW_CASK=(
     maccy
+    flux-markdown
 )
 
 # update / upgrade
@@ -99,11 +97,6 @@ mkdir -p $HOME/.config/nvim
 echo "Clonning github repos..."
 
 git clone https://github.com/JmyAlex/dotfiles.git $HOME/Github/dotfiles
-
-#FIXME install font https://github.com/belluzj/fantasque-sans
-
-#install fzf
-git clone --depth 1 https://github.com/junegunn/fzf.git ~/.fzf && ~/.fzf/install
 
 #make backups
 mv ~/.bashrc ~/.bashrc_default_backup
