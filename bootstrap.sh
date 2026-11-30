@@ -18,32 +18,36 @@ set -o errexit -o nounset -o pipefail
 # Packages
 # -----------------------------------------------------------------------------
 
-# Same name in Homebrew, apt and dnf
-PKGS_COMMON=(
-    fish zoxide atuin fzf bat eza procs duf ripgrep tmux btop htop jq yq stow
-    git git-delta lazygit
-    gcc cmake picocom wget tokei uncrustify ansible
-    cowsay highlight atool
+# Casks are installed together with the formulae.
+# "user/tap/name" entries are tapped and trusted before install.
+PKGS_MACOS=(
+    fish starship zoxide atuin fzf bat eza fd sd procs duf ripgrep tlrc tmux vivid yazi btop htop
+    leaf-markdown-viewer midnight-commander neovim tree-sitter-cli worktrunk jq yq stow
+    git git-delta lazygit modem-dev/tap/hunk
+    gcc cmake ninja llvm picocom wget node tokei uncrustify ansible
+    fortune cowsay highlight atool
+    meld wireshark-app vlc maccy xykong/tap/flux-markdown
 )
-
-# "user/tap/name" entries are tapped and trusted before install
-PKGS_BREW=(
-    starship fd sd tlrc vivid yazi leaf-markdown-viewer midnight-commander
-    neovim tree-sitter-cli worktrunk modem-dev/tap/hunk
-    ninja llvm node fortune
-)
-PKGS_BREW_CASKS=(meld wireshark-app vlc maccy xykong/tap/flux-markdown)
 
 # On Linux, Neovim, tree-sitter and starship come from upstream releases (see below)
-PKGS_APT=(
-    fd-find sd tealdeer vivid mc
-    build-essential gcc-multilib make ninja-build llvm clang clangd lld valgrind
-    ssh curl ca-certificates unzip nodejs npm meld wireshark vlc fortune-mod
+PKGS_UBUNTU=(
+    fish zoxide atuin fzf bat eza fd-find sd procs duf ripgrep tealdeer tmux vivid btop htop
+    mc jq yq stow
+    git git-delta lazygit
+    build-essential gcc-multilib gcc make cmake ninja-build llvm clang clangd lld valgrind
+    ssh picocom wget curl ca-certificates unzip nodejs npm tokei uncrustify ansible
+    meld wireshark vlc
+    fortune-mod cowsay highlight atool
 )
-PKGS_DNF=(
-    fd-find tldr mc
-    gcc-c++ make ninja-build llvm clang clang-tools-extra lld valgrind
-    openssh-clients openssh-server curl unzip nodejs nodejs-npm meld wireshark vlc fortune-mod
+
+PKGS_FEDORA=(
+    fish zoxide atuin fzf bat eza fd-find procs duf ripgrep tldr tmux btop htop
+    mc jq yq stow
+    git git-delta lazygit
+    gcc gcc-c++ make cmake ninja-build llvm clang clang-tools-extra lld valgrind
+    openssh-clients openssh-server picocom wget curl unzip nodejs nodejs-npm tokei uncrustify ansible
+    meld wireshark vlc
+    fortune-mod cowsay highlight atool
 )
 
 # Repo paths that are never linked into $HOME
@@ -140,13 +144,17 @@ ensure_homebrew() {
     }
 }
 
-# trust_taps --formula|--cask name...: tap and trust third-party "user/tap/name" entries
+# Tap and trust third-party "user/tap/name" entries. brew trust doesn't check
+# whether a name is a formula or a cask, so each one is trusted as both.
 trust_taps() {
-    local kind=$1 pkg
-    shift
+    local pkg
     for pkg in "$@"; do
         case $pkg in
-            */*/*) if ! { brew tap "${pkg%/*}" && brew trust "$kind" "$pkg"; }; then warn "could not trust $pkg"; fi ;;
+            */*/*)
+                if ! { brew tap "${pkg%/*}" && brew trust --formula "$pkg" && brew trust --cask "$pkg"; }; then
+                    warn "could not trust $pkg"
+                fi
+                ;;
         esac
     done
 }
@@ -214,20 +222,18 @@ install_starship() {
 
 install_packages() {
     section "Installing packages"
-    case $PKG_MGR in
-        brew)
+    case $OS in
+        macos)
             ensure_homebrew
-            trust_taps --formula "${PKGS_BREW[@]}"
-            trust_taps --cask "${PKGS_BREW_CASKS[@]}"
-            pkg_install "${PKGS_COMMON[@]}" "${PKGS_BREW[@]}" || warn "some formulae failed to install"
-            brew install --cask "${PKGS_BREW_CASKS[@]}" || warn "some casks failed to install"
+            trust_taps "${PKGS_MACOS[@]}"
+            pkg_install "${PKGS_MACOS[@]}" || warn "some packages failed to install"
             ;;
-        apt)
+        ubuntu)
             # Lets the wireshark group capture packets, without an interactive dialog
             echo "wireshark-common wireshark-common/install-setuid boolean true" | sudo debconf-set-selections
-            pkg_install "${PKGS_COMMON[@]}" "${PKGS_APT[@]}" || warn "some packages failed to install"
+            pkg_install "${PKGS_UBUNTU[@]}" || warn "some packages failed to install"
             ;;
-        dnf) pkg_install "${PKGS_COMMON[@]}" "${PKGS_DNF[@]}" || warn "some packages failed to install" ;;
+        fedora) pkg_install "${PKGS_FEDORA[@]}" || warn "some packages failed to install" ;;
     esac
     if [ "$OS" != macos ]; then
         install_neovim || warn "installing Neovim failed"
